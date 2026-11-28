@@ -45,7 +45,8 @@ a page and that every relative link in its Markdown resolves.
    unlicensed text. Mark limitations explicitly.
 7. Add the entry to `catalog/index.json` with `source.type: "original"`,
    `source.license: "MIT"`, null provenance fields, and honest
-   `tags`/`triggers`/`inputs`/`outputs`. Run `npm run catalog:build`.
+   `tags`/`triggers`/`inputs`/`outputs`, and `added` set to today's date.
+   Run `npm run catalog:build`.
 
 ## Vendoring a third-party skill
 
@@ -66,7 +67,9 @@ rules:
    entry's `source.modifications` with date, reason, description and files.
 4. Fill the complete `source` block: repository, url, author, license
    (SPDX id), licenseFile, upstreamPath, upstreamCommit (40-hex), retrievedAt.
-5. Run `npm run catalog:build` and the gate. New entries start as
+5. Set `added` to the date the skill joins this library (never the upstream
+   date). The docs site marks skills added within 30 days of the newest one
+   as New. Run `npm run catalog:build` and the gate. New entries start as
    `status: "draft"`; `verified` requires a completed inspection.
 
 ## Updating a vendored skill from upstream

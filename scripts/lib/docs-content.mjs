@@ -148,6 +148,8 @@ export function buildDocsManifest(inputs = defaultInputs()) {
     }
   }
 
+  markNewSkills(skills);
+
   const published = new Set(skills.map((s) => s.id));
   for (const s of skills) {
     if (!s.meta.relatedSkills) continue;
@@ -383,6 +385,20 @@ function documentBody(raw, file, warnings) {
   return body;
 }
 
+// "New" is relative to the newest addition, not to the day of the build, so the
+// same catalog always renders the same badges and a quiet month does not empty
+// the list. A skill is new when it was added at most NEW_WINDOW_DAYS before the
+// most recently added skill.
+export const NEW_WINDOW_DAYS = 30;
+
+function markNewSkills(skills) {
+  const days = skills.map((s) => s.meta.added).filter(Boolean);
+  if (days.length === 0) return;
+  const newest = days.sort(compare).at(-1);
+  const cutoff = new Date(Date.parse(`${newest}T00:00:00Z`) - NEW_WINDOW_DAYS * 86_400_000).toISOString().slice(0, 10);
+  for (const s of skills) if (s.meta.added && s.meta.added >= cutoff) s.meta.new = true;
+}
+
 function skillMeta(data, entry) {
   const meta = {};
   if (entry) {
@@ -396,6 +412,7 @@ function skillMeta(data, entry) {
     meta.recommended = entry.recommended === true;
     meta.maturity = text(entry.maturity);
     meta.status = text(entry.status);
+    meta.added = text(entry.added);
     if (entry.source) {
       meta.source = compact({
         type: text(entry.source.type),

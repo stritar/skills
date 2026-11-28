@@ -18,6 +18,8 @@ export default function DirectoryPage() {
     outputs: s.meta.outputs ?? [],
     recommended: s.meta.recommended ?? false,
     status: s.meta.status ?? null,
+    added: s.meta.added ?? null,
+    isNew: s.meta.new ?? false,
   }));
   const categories = manifest.categories.map((c) => ({ slug: c.slug, label: c.label, scope: c.scope }));
 

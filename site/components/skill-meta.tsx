@@ -45,6 +45,7 @@ export function SkillMeta({ skill, categoryLabel }: { skill: Skill; categoryLabe
     meta.status === 'draft' ? 'Draft' : null,
     meta.maturity === 'experimental' ? 'Experimental' : null,
     meta.recommended ? 'Recommended' : null,
+    meta.new ? 'New' : null,
   ].filter(Boolean);
   const related = (meta.relatedSkills ?? []).map((id) => getSkill(id)).filter((s): s is Skill => Boolean(s));
 
@@ -63,6 +64,7 @@ export function SkillMeta({ skill, categoryLabel }: { skill: Skill; categoryLabe
   if (meta.dependencies) rows.push(['Requires', meta.dependencies.join(', ')]);
   if (meta.compatibility) rows.push(['Works with', meta.compatibility.map(compatibilityLabel).join(', ')]);
   if (meta.tags) rows.push(['Tags', meta.tags.join(', ')]);
+  if (meta.added) rows.push(['Added', meta.added]);
   const origin = source(meta);
   if (origin) rows.push(['Source', origin]);
   if (related.length) {
