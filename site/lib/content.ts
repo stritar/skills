@@ -36,6 +36,9 @@ export interface SkillMeta {
   recommended?: boolean;
   maturity?: string;
   status?: string;
+  added?: string;
+  // Set by the content build: added within NEW_WINDOW_DAYS of the newest skill.
+  new?: boolean;
   source?: SkillSource;
   license?: string;
 }

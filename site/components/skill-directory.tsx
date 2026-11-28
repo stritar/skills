@@ -4,6 +4,7 @@ import Link from 'fumadocs-core/link';
 import { Search } from 'lucide-react';
 import { useId, useMemo, useSyncExternalStore, type KeyboardEvent } from 'react';
 import { compareResults, scoreEntry } from '@/.content/ranking.mjs';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input, NativeSelect } from '@/components/ui/input';
 
@@ -20,6 +21,8 @@ export interface DirectoryEntry {
   outputs: string[];
   recommended: boolean;
   status: string | null;
+  added: string | null;
+  isNew: boolean;
 }
 
 export interface DirectoryCategory {
@@ -27,6 +30,9 @@ export interface DirectoryCategory {
   label: string;
   scope: string | null;
 }
+
+// `?category=new` is a pseudo-category: the recently added skills, newest first.
+const NEW = 'new';
 
 // The filters live in the URL (?q=&category=), so a filtered list can be
 // shared and survives a reload. The exported HTML is rendered without them and
@@ -65,7 +71,12 @@ export function SkillDirectory({ entries, categories }: { entries: DirectoryEntr
   const params = new URLSearchParams(search);
   const query = params.get('q') ?? '';
   const requested = params.get('category') ?? '';
-  const category = categories.some((c) => c.slug === requested) ? requested : '';
+  const newEntries = useMemo(
+    () => entries.filter((e) => e.isNew).sort((a, b) => (b.added ?? '').localeCompare(a.added ?? '') || a.name.localeCompare(b.name)),
+    [entries],
+  );
+  const category =
+    categories.some((c) => c.slug === requested) || (requested === NEW && newEntries.length > 0) ? requested : '';
   const labels = useMemo(() => new Map(categories.map((c) => [c.slug, c.label])), [categories]);
   const counts = useMemo(() => {
     const map = new Map<string, number>();
@@ -73,7 +84,8 @@ export function SkillDirectory({ entries, categories }: { entries: DirectoryEntr
     return map;
   }, [entries]);
 
-  const inCategory = category ? entries.filter((e) => e.category === category) : entries;
+  const inCategory =
+    category === NEW ? newEntries : category ? entries.filter((e) => e.category === category) : entries;
   // The same ranking as `npm run search`: site/.content/ranking.mjs is a byte
   // copy of scripts/lib/ranking.mjs.
   const ranked = query.trim()
@@ -122,6 +134,7 @@ export function SkillDirectory({ entries, categories }: { entries: DirectoryEntr
           className="sm:w-64"
         >
           <option value="">All categories ({entries.length})</option>
+          {newEntries.length > 0 ? <option value={NEW}>Recently added ({newEntries.length})</option> : null}
           {categories.map((c) => (
             <option key={c.slug} value={c.slug}>
               {c.label} ({counts.get(c.slug) ?? 0})
@@ -148,7 +161,7 @@ export function SkillDirectory({ entries, categories }: { entries: DirectoryEntr
           <p className="font-medium">No skills match these filters</p>
           <p className="max-w-md text-sm text-muted-foreground">
             {query.trim()
-              ? `Nothing${category ? ` in ${labels.get(category)}` : ''} matches “${query.trim()}”. `
+              ? `Nothing${category ? ` in ${category === NEW ? 'recently added skills' : labels.get(category)}` : ''} matches “${query.trim()}”. `
               : ''}
             Try fewer words or another category. To search inside the instructions themselves, press ⌘K or Ctrl K.
           </p>
@@ -156,6 +169,8 @@ export function SkillDirectory({ entries, categories }: { entries: DirectoryEntr
         </div>
       ) : ranked ? (
         <SkillList entries={ranked} labels={labels} showCategory />
+      ) : category === NEW ? (
+        <SkillList entries={newEntries} labels={labels} showCategory />
       ) : (
         categories
           .filter((c) => !category || c.slug === category)
@@ -205,7 +220,12 @@ function SkillList({
             >
               <span className="flex min-w-0 items-baseline justify-between gap-3">
                 <span className="min-w-0 truncate font-medium">{entry.name}</span>
-                {note ? <span className="shrink-0 text-xs text-muted-foreground">{note}</span> : null}
+                <span className="flex shrink-0 items-center gap-2">
+                  {note ? <span className="text-xs text-muted-foreground">{note}</span> : null}
+                  {entry.isNew ? (
+                    <Badge title={entry.added ? `Added ${entry.added}` : undefined}>New</Badge>
+                  ) : null}
+                </span>
               </span>
               {entry.summary ? <span className="text-sm text-muted-foreground">{entry.summary}</span> : null}
             </Link>

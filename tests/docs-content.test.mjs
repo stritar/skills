@@ -144,6 +144,26 @@ test('catalog metadata is joined by path, and empty or unknown values stay absen
   });
 });
 
+test('skills added within 30 days of the newest addition are marked new', (t) => {
+  const entry = (id, added) => ({ id, path: `skills/testing/${id}`, category: 'testing', added });
+  const inputs = fixture(
+    t,
+    {
+      'skills/testing/old/SKILL.md': skillMd('old'),
+      'skills/testing/edge/SKILL.md': skillMd('edge'),
+      'skills/testing/fresh/SKILL.md': skillMd('fresh'),
+      'skills/testing/undated/SKILL.md': skillMd('undated'),
+    },
+    { index: { skills: [entry('old', '2026-01-01'), entry('edge', '2026-02-01'), entry('fresh', '2026-03-03')] } },
+  );
+  const byId = new Map(buildDocsManifest(inputs).skills.map((s) => [s.id, s.meta]));
+  assert.equal(byId.get('fresh').new, true);
+  assert.equal(byId.get('edge').new, true, 'exactly 30 days before the newest is still inside the window');
+  assert.equal(byId.get('old').new, undefined);
+  assert.equal(byId.get('undated').new, undefined);
+  assert.equal(byId.get('fresh').added, '2026-03-03');
+});
+
 test('a duplicate skill id in two categories stops the build and names both folders', (t) => {
   const inputs = fixture(t, {
     'skills/research/twin/SKILL.md': skillMd('twin'),

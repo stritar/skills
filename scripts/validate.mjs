@@ -202,6 +202,18 @@ if (index && schema) {
     }
   }
 
+  // ---- 10b. Added date: a real calendar day, not in the future ----
+  const today = new Date().toISOString().slice(0, 10);
+  for (const s of skills) {
+    if (typeof s.added !== 'string') continue; // the schema already reported it
+    const day = new Date(`${s.added}T00:00:00Z`);
+    if (Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== s.added) {
+      entryErr(s.id, 'added', `added "${s.added}" is not a real date`);
+    } else if (s.added > today) {
+      entryErr(s.id, 'added', `added "${s.added}" is in the future`);
+    }
+  }
+
   // ---- 11. Verified-status gate ----
   for (const s of skills) {
     if (s.status === 'verified' && (entryErrorCount.get(s.id) ?? 0) > 0) {
