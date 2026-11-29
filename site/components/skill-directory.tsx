@@ -172,7 +172,21 @@ export function SkillDirectory({ entries, categories }: { entries: DirectoryEntr
       ) : category === NEW ? (
         <SkillList entries={newEntries} labels={labels} showCategory />
       ) : (
-        categories
+        <>
+          {!category && newEntries.length > 0 ? (
+            // The new skills sit in many categories, usually below the first
+            // screen, so the unfiltered list opens with them as well.
+            <section aria-labelledby="category-new" className="flex flex-col gap-2 pt-2">
+              <div>
+                <h2 id="category-new" className="text-sm font-semibold">
+                  Recently added <span className="font-normal text-muted-foreground">{newEntries.length}</span>
+                </h2>
+                <p className="text-sm text-muted-foreground">The newest skills in the library, newest first.</p>
+              </div>
+              <SkillList entries={newEntries} labels={labels} showCategory />
+            </section>
+          ) : null}
+          {categories
           .filter((c) => !category || c.slug === category)
           .map((c) => {
             const items = inCategory.filter((e) => e.category === c.slug);
@@ -189,7 +203,8 @@ export function SkillDirectory({ entries, categories }: { entries: DirectoryEntr
                 <SkillList entries={items} labels={labels} />
               </section>
             );
-          })
+          })}
+        </>
       )}
     </div>
   );
