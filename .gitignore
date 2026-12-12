@@ -1,5 +1,5 @@
 # The maintainer's private research archive (stritar/skills-research), cloned in place
-research/
+/research/
 
 # Machine-local agent settings
 .claude/settings.local.json
