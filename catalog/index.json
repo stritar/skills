@@ -3663,6 +3663,75 @@
       "added": "2026-08-29"
     },
     {
+      "id": "notched-card",
+      "name": "notched-card",
+      "description": "Builds a card, banner or tile whose corner is cut into a rounded notch that wraps a circular badge (a check, an avatar, a count, an icon), so the border, background, shadow and focus ring run around the badge as one outline. Uses CSS border-shape with a rounded polygon driven by two custom properties (badge size and gap); gives the point lists for a quarter hug (90 degrees) and a half hug (180 degrees), the badge position, content padding, a mirrored corner for right-to-left, an animated open and close, and a plain rounded-card fallback for browsers without border-shape. Includes a demo page, accessibility rules for conveying the state, and a hand-off checklist. border-shape is experimental: checked in Chromium 156 only.",
+      "category": "visual-design",
+      "tags": [
+        "ui-design",
+        "visual-polish",
+        "layout",
+        "frontend",
+        "micro-interactions",
+        "implementation-quality"
+      ],
+      "triggers": [
+        "make a card with a notch for the badge",
+        "cut the corner of this banner around the check icon",
+        "inverted or scooped corner on a card",
+        "show the selected state as part of the card outline",
+        "use border-shape for a card cutout",
+        "avatar sitting in a notch on a profile card"
+      ],
+      "inputs": [
+        "the card, banner or tile to shape",
+        "badge size, gap and border width",
+        "which corner, and whether the product ships right-to-left"
+      ],
+      "outputs": [
+        "HTML and CSS for the notched card with a fallback",
+        "badge position and content padding rules",
+        "a hand-off checklist of what to verify in the browser"
+      ],
+      "path": "skills/visual-design/notched-card",
+      "relatedSkills": [
+        "better-ui",
+        "better-layout",
+        "frontend-design",
+        "animate",
+        "design-details"
+      ],
+      "source": {
+        "type": "original",
+        "repository": null,
+        "url": null,
+        "author": "Denis Stritar with Claude Fable 5.2",
+        "license": "MIT",
+        "licenseFile": null,
+        "upstreamPath": null,
+        "upstreamCommit": null,
+        "retrievedAt": null,
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [],
+      "recommended": true,
+      "maturity": "experimental",
+      "status": "verified",
+      "added": "2026-12-10"
+    },
+    {
       "id": "build-design",
       "name": "build-design",
       "description": "Builds UI from a Figma file or a design image so the result matches the design, using the project's existing tokens and components rather than new ones. Reads the design at its source (the Figma MCP for a link, with explicit handling for a server connected but signed out; an image yields estimates at a stated scale). Maps every design value onto what exists: a bound variable to its token, a raw value to the token it equals or the nearest one reported as rounded, a component instance to the project component of that name. Never adds a token, variant or arbitrary value to hit a number, and stops to ask when rounding would visibly change the design (over 2px, or a colour on a different step). Any change the design does not show is a deviation and the user's call. Triggers on build this Figma design, implement this mockup, design to code, match the design, Figma MCP.",

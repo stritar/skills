@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notched card demo</title>
+<style>
+  :root { color-scheme: dark; --page: #0f1418; --surface: #1f2d44; --line: #4c8dff; --text: #fff; --muted: #b6c0d0; }
+  body { margin: 0; padding: 32px 16px; background: var(--page); color: var(--text); font: 16px/1.4 system-ui, sans-serif; }
+  main { display: grid; gap: 32px; max-width: 420px; margin: 0 auto; }
+  h2 { font-size: 14px; font-weight: 500; color: var(--muted); margin: 0 0 12px; }
+  #support { font-size: 14px; color: var(--muted); margin: 0; }
+
+  /* ---- The pattern ---- */
+  .notched {
+    --badge: 1.5em;                                   /* badge diameter */
+    --gap: 0.25em;                                    /* space between badge and card edge */
+    --bw: 2px;                                        /* border width */
+    --r: calc(var(--badge) / 2 + var(--gap));         /* radius of the notch */
+    --c: calc(var(--r) * 1.41421);                    /* notch centre, from the top-left corner */
+    position: relative;
+  }
+  .notched__surface {
+    border: var(--bw) solid var(--line);
+    border-radius: var(--r);                          /* fallback corners */
+    background: var(--surface);
+    padding: 20px;
+    padding-block-start: calc(var(--c) * 2 + 8px);    /* content starts below the notch */
+  }
+  .notched__badge {
+    position: absolute;
+    inset-block-start: calc(var(--c) - var(--badge) / 2 + var(--bw) / 2);
+    inset-inline-start: calc(var(--c) - var(--badge) / 2 + var(--bw) / 2);
+    inline-size: var(--badge);
+    block-size: var(--badge);
+    border-radius: 50%;
+    background: var(--line);
+    display: grid;
+    place-items: center;
+  }
+  .notched__badge svg { inline-size: 60%; block-size: 60%; }
+
+  @supports (border-shape: polygon(round 1px, 0 0, 100% 0, 100% 100%)) {
+    .notched__surface {
+      border-shape: polygon(round var(--r),
+        0 var(--c), var(--c) calc(var(--c) * 2),
+        calc(var(--c) * 2) var(--c), var(--c) 0,
+        100% 0, 100% 100%, 0 100%);
+    }
+    /* Quarter hug: the notch wraps 90 degrees of the badge */
+    .notched--quarter {
+      --c: calc(var(--r) * 0.26795);                  /* r * tan(15deg) */
+      --e: calc(var(--r) + var(--c));
+    }
+    .notched--quarter .notched__surface {
+      padding-block-start: calc(var(--e) + 8px);
+      border-shape: polygon(round var(--r),
+        0 var(--e), calc(var(--c) * 2) var(--e),
+        var(--r) var(--r),
+        var(--e) calc(var(--c) * 2), var(--e) 0,
+        100% 0, 100% 100%, 0 100%);
+    }
+  }
+  /* Without border-shape nothing above applies: both cards stay plain rounded
+     cards with the badge inside the corner. */
+
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .title { font-weight: 600; margin: 0; }
+  .sub { color: var(--muted); margin: 4px 0 0; }
+  .price { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <p id="support"></p>
+
+  <section>
+    <h2>Half hug (180°)</h2>
+    <div class="notched" id="half">
+      <span class="notched__badge" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>
+      </span>
+      <div class="notched__surface">
+        <div class="row"><p class="title">Extended warranty</p><span class="price">$49</span></div>
+        <p class="sub">Two more years of free repairs</p>
+        <span style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)">Included in your order</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Quarter hug (90°)</h2>
+    <div class="notched notched--quarter" id="quarter">
+      <span class="notched__badge" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>
+      </span>
+      <div class="notched__surface">
+        <div class="row"><p class="title">Extended warranty</p><span class="price">$49</span></div>
+        <p class="sub">Two more years of free repairs</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  const ok = CSS.supports('border-shape', 'polygon(round 1px, 0 0, 100% 0, 100% 100%)');
+  document.getElementById('support').textContent = ok
+    ? 'This browser supports border-shape: the cards are notched.'
+    : 'This browser does not support border-shape: you are seeing the fallback.';
+</script>
+</body>
+</html>
