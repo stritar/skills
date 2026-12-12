@@ -2,7 +2,7 @@
 
 <!-- GENERATED FILE — do not edit. Source of truth: catalog/index.json. Regenerate with `npm run catalog:build`. -->
 
-113 skills (105 vendored third-party, 8 original).
+114 skills (105 vendored third-party, 9 original).
 
 Search locally instead of reading this whole file: `npm run search -- "your query"`. The machine-readable index is [catalog/index.json](catalog/index.json).
 
@@ -15,7 +15,7 @@ Search locally instead of reading this whole file: `npm run search -- "your quer
 - [Product strategy](#product-strategy) (2)
 - [Information architecture](#information-architecture) (2)
 - [Interaction design](#interaction-design) (12)
-- [Visual design](#visual-design) (15)
+- [Visual design](#visual-design) (16)
 - [Design systems](#design-systems) (14)
 - [Accessibility](#accessibility) (11)
 - [Content design](#content-design) (4)
@@ -633,6 +633,20 @@ Shifts the agent into presentation-designer mode for slide decks: fixed 1920x108
 - **Status**: verified, experimental
 - **Tags**: typography, layout, visual-hierarchy, spacing, grids
 - **Related**: `canvas-design`
+
+### `notched-card` ⭐
+
+Builds a card, banner or tile whose corner is cut into a rounded notch that wraps a circular badge (a check, an avatar, a count, an icon), so the border, background, shadow and focus ring run around the badge as one outline. Uses CSS border-shape with a rounded polygon driven by two custom properties (badge size and gap); gives the point lists for a quarter hug (90 degrees) and a half hug (180 degrees), the badge position, content padding, a mirrored corner for right-to-left, an animated open and close, and a plain rounded-card fallback for browsers without border-shape. Includes a demo page, accessibility rules for conveying the state, and a hand-off checklist. border-shape is experimental: checked in Chromium 156 only.
+
+- **Path**: [skills/visual-design/notched-card/SKILL.md](skills/visual-design/notched-card/SKILL.md)
+- **Use when**: make a card with a notch for the badge; cut the corner of this banner around the check icon; inverted or scooped corner on a card; show the selected state as part of the card outline; use border-shape for a card cutout; avatar sitting in a notch on a profile card
+- **Inputs**: the card, banner or tile to shape, badge size, gap and border width, which corner, and whether the product ships right-to-left
+- **Outputs**: HTML and CSS for the notched card with a fallback, badge position and content padding rules, a hand-off checklist of what to verify in the browser
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: original to this repository (MIT)
+- **Status**: verified, experimental, recommended default
+- **Tags**: ui-design, visual-polish, layout, frontend, micro-interactions, implementation-quality
+- **Related**: `better-ui`, `better-layout`, `frontend-design`, `animate`, `design-details`
 
 ### `redesign-existing-projects`
 
@@ -1728,6 +1742,7 @@ Orchestrates a research effort from the decision it must inform to a recommendat
 - [`better-ui`](skills/visual-design/better-ui/SKILL.md) (visual-design) — Design-engineering polish guidance for making interfaces feel finished: concentric border-radius math, optical over geometric alignment, shadows-for-elevation vs. borders-for-structure, interruptible CSS transitions vs. one-shot keyframes, split-and-stagger enter animations with subtle exits, exact contextual icon cross-fade values (scale/opacity/blur, spring bounce 0), theme-switch transition suppression, transition-property specificity and will-change usage, icon stroke-weight matching to adjacent text and RTL icon-flip rules, and image-outline recipes, closing with a calibrated severity report ending in Block/Approve.
 - [`diagram-design`](skills/visual-design/diagram-design/SKILL.md) (visual-design) — Produces branded editorial diagrams in 41 visual types (architecture, flowchart, sequence, state machine, ER, timeline, swimlane, quadrant, tree, org chart, treemap, slopegraph, Gantt, scatter, Sankey, heatmap, waterfall, streamgraph, beeswarm, Wardley map, user journey, dependency graph, UML class, story map and more) as standalone HTML files with inline SVG and CSS, following an opinionated editorial design system: a single style-guide.md source of truth for color and type tokens, a 4px grid, numeric complexity budgets per type, mandatory connector-routing rules and an accessible-SVG contract (role=img, aria-labelledby, title/desc). Redraws .drawio, Mermaid or Excalidraw sources through local extractors, onboards brand tokens from a website, skill or folder, supports hand-drawn and terminal skins, exports standalone SVG (PNG via a host-provided Playwright), and ships Python verifier scripts for geometry and contrast that the agent runs against its own output.
 - [`frontend-design`](skills/visual-design/frontend-design/SKILL.md) (visual-design) — Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Directs the agent to work in two passes (a compact color/type/layout/principles token plan, self-critiqued against generic AI-design defaults, then implementation), names five overused AI-generated design traits to avoid unless the brief calls for them (cream-and-terracotta, near-black with one acid accent, broadsheet hairlines, SaaS-card kit, template chrome), and gives concrete rules for typography (type scale, line length, headline treatments to avoid), structural devices, sparing motion, CSS specificity pitfalls, and end-user-facing UX writing (active voice, consistent verb-to-toast naming, non-apologetic error copy).
+- [`notched-card`](skills/visual-design/notched-card/SKILL.md) (visual-design) — Builds a card, banner or tile whose corner is cut into a rounded notch that wraps a circular badge (a check, an avatar, a count, an icon), so the border, background, shadow and focus ring run around the badge as one outline. Uses CSS border-shape with a rounded polygon driven by two custom properties (badge size and gap); gives the point lists for a quarter hug (90 degrees) and a half hug (180 degrees), the badge position, content padding, a mirrored corner for right-to-left, an animated open and close, and a plain rounded-card fallback for browsers without border-shape. Includes a demo page, accessibility rules for conveying the state, and a hand-off checklist. border-shape is experimental: checked in Chromium 156 only.
 - [`theme-factory`](skills/visual-design/theme-factory/SKILL.md) (visual-design) — Applies one of 10 curated color-palette + font-pairing themes (each with named hex colors, header/body font roles, and recommended use cases, shown via a theme-showcase.pdf) to slide decks, documents, or HTML artifacts, or generates a new custom theme on the fly when none of the presets fit, following a show-choices / confirm / apply workflow.
 - [`design-debt-audit`](skills/design-systems/design-debt-audit/SKILL.md) (design-systems) — Makes the agent run a structured design debt audit: five debt categories (visual, structural, accessibility, documentation, implementation), a five-step process from screenshot inventory through classification (severity/category/frequency/effort) to a prioritized remediation plan scored as severity x frequency / effort, split into quick wins, structural projects, accessibility fixes, and documented write-offs, plus a living debt register with owners and quarterly review.
 - [`design-system-governance`](skills/design-systems/design-system-governance/SKILL.md) (design-systems) — Makes the agent define how a design system evolves: seven core governance questions, three ownership models (centralized/federated/hybrid) with trade-offs, a seven-stage contribution lifecycle from proposal to communicated release, semver as the consumer contract with a patch/minor/major table, a deprecation process with timelines and in-product warnings, breaking-change policy (migration guides, codemods, shims), and component quality entry standards.
@@ -1833,6 +1848,7 @@ Orchestrates a research effort from the decision it must inform to a recommendat
 | [`make-a-deck`](skills/visual-design/make-a-deck/SKILL.md) | visual-design | third-party | verified |
 | [`market-command-matrix`](skills/strategy/market-command-matrix/SKILL.md) | strategy | third-party | verified |
 | [`motion-system`](skills/design-systems/motion-system/SKILL.md) | design-systems | third-party | verified |
+| [`notched-card`](skills/visual-design/notched-card/SKILL.md) | visual-design | original | verified |
 | [`onboarding`](skills/interaction-design/onboarding/SKILL.md) | interaction-design | third-party | verified |
 | [`persona`](skills/research/persona/SKILL.md) | research | third-party | verified |
 | [`perspective-audit`](skills/accessibility/perspective-audit/SKILL.md) | accessibility | third-party | verified |
