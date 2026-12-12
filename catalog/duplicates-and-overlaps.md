@@ -252,6 +252,71 @@ Pending triage from round 3, to be recorded here once inspected:
   `improve-animations`. Note `emil-design-eng` was already declined in
   round 2 and should not be re-proposed.
 
+## Upstream additions (2026-12-12)
+
+Sixteen skills that four already-vendored sources added after their pinned
+commits. All enter as `draft`, `experimental`, not `recommended`; no existing
+default changes.
+
+- `viewport-audit` (jakubkrehel) against `viewports` (raphaelsalaja): both
+  sweep a page across widths and measure it. `viewports` stays the default
+  for a report with a verdict; `viewport-audit` is kept because it also fixes
+  the code, saves before and after screenshots and adds a regression test.
+- `better-motion` (jakubkrehel) against `animate` (emilkowalski) and
+  `motion-system`: `animate` stays the default for deciding and building
+  motion. `better-motion` is kept for its recipes (shared layout animation,
+  drag, icon swaps) and exact values.
+- `interrupt-ui` (emilkowalski) against `review-animations` and
+  `improve-animations`: those review all motion; this one tests a single
+  property, whether each animation can be interrupted halfway.
+- `states` (raphaelsalaja) against `state-machine` and `break`: those render
+  or stress a component's states; `states` is the rule set for which states
+  a screen must have.
+- `stress` (raphaelsalaja) against `break`: `break` invents scenario axes for
+  one component; `stress` swaps the worst real data in through the screen's
+  own data boundary. Manual invocation only upstream.
+- `iconset` (raphaelsalaja) against `icons`: `icons` draws the missing
+  glyphs; `iconset` builds or redraws a whole library and relies on `icons`
+  for each glyph.
+- `product-shot` and `package-my-work` (raphaelsalaja) against `stageshow`
+  and `frames`: `stageshow` builds a faux interface for a demo; these two
+  photograph and record the real running one. `package-my-work/sheet.mjs`
+  and `product-shot/sheet.mjs` are the same file upstream, kept in both so
+  each directory ships standalone.
+- `vitals` (raphaelsalaja) against `frames`, and `fix-layout-shift`
+  (emilkowalski): `frames` traces interaction smoothness, `vitals` a cold
+  page load, `fix-layout-shift` layout shift on load and after interaction.
+  `vitals` reports shifts as one cause among others; no default is set
+  between them.
+- `parallel-concepts` (Owl-Listener) against `prototype`, `variant` and
+  `design-and-refine`: scored 0 on uniqueness. Kept because it works one
+  step earlier, on concepts that differ in what the user does, and pairs
+  with `concept-selection`.
+- `behavioural-analytics` (Owl-Listener) against `product-analytics`:
+  `product-analytics` defines what to measure; this reads data someone else
+  instrumented.
+- `forms`, `overlays`, `qual-quant-triangulation` and `concept-selection`:
+  no direct overlap found.
+
+Known rough edges, left as upstream wrote them:
+
+- The skills name sibling skills from their own repositories that are not
+  vendored here (`copy`, `defaults`, `motion`, `lab`, `verify`, `keyboard`,
+  `invariants`, `scope`, `gather`, `ship`, `prose`, `deconstruct`,
+  `emil-design-eng`, `break-ui`, `animation-performance`, `gestures`,
+  `remove-animations`, `metrics-definition`, `a-b-test-design`,
+  `affinity-diagram`, `opportunity-framework`, `design-rationale`). An agent
+  that follows one finds nothing; the skill still works without it.
+- `iconset`, `stress`, `viewport-audit` and `vitals` carry the non-spec
+  frontmatter key `disable-model-invocation`, so their entries do not claim
+  `claude-ai` compatibility.
+- `package-my-work/shot-plan.md` refers to `scripts/record.mjs`; the file is
+  `record.mjs` in the skill's root.
+- `product-shot`, `package-my-work` and `fix-layout-shift` ask for
+  `playwright-core` and `ffmpeg` to be installed in the target project.
+- Inspection was done by agents reading every file at the pinned commits;
+  the scripts were not run. Status stays `draft`.
+
 ## Not vendored because a better skill exists
 
 Recorded in the inspection manifests:

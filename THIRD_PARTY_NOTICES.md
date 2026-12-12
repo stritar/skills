@@ -128,6 +128,15 @@ provenance. The canonical machine-readable record is `catalog/index.json`.
 - License: MIT (license file: `skills/interaction-design/apple-hig-expert/LICENSE.txt`)
 - Local modifications: none (byte-identical to upstream)
 
+## behavioural-analytics
+
+- Upstream: [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-research/skills/behavioural-analytics)
+- Author: Owl-Listener
+- Upstream path: `design-research/skills/behavioural-analytics` at commit `42241ae6e1f74a536a731923b4ea3ec24a3a6a43`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/analytics/behavioural-analytics/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
 ## better-accessibility
 
 - Upstream: [jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/659cc4e5b6df90cfe1f306f5ae1c83fa549e075c/skills/better-accessibility)
@@ -162,6 +171,15 @@ provenance. The canonical machine-readable record is `catalog/index.json`.
 - Upstream path: `skills/better-layout` at commit `659cc4e5b6df90cfe1f306f5ae1c83fa549e075c`
 - Retrieved: 2026-11-09
 - License: MIT (license file: `skills/visual-design/better-layout/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
+## better-motion
+
+- Upstream: [jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/db4bc36c5ad3689c880b638a9d97aefee2ce25d4/skills/better-motion)
+- Author: Jakub Krehel
+- Upstream path: `skills/better-motion` at commit `db4bc36c5ad3689c880b638a9d97aefee2ce25d4`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/interaction-design/better-motion/LICENSE.txt`)
 - Local modifications: none (byte-identical to upstream)
 
 ## better-typography
@@ -225,6 +243,15 @@ provenance. The canonical machine-readable record is `catalog/index.json`.
 - Upstream path: `skills/cognitive-accessibility` at commit `cb00757da9d554591fa78d27aa1854d60a05c4f7`
 - Retrieved: 2026-08-29
 - License: MIT (license file: `skills/accessibility/cognitive-accessibility/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
+## concept-selection
+
+- Upstream: [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/prototyping-testing/skills/concept-selection)
+- Author: Owl-Listener
+- Upstream path: `prototyping-testing/skills/concept-selection` at commit `42241ae6e1f74a536a731923b4ea3ec24a3a6a43`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/prototyping/concept-selection/LICENSE.txt`)
 - Local modifications: none (byte-identical to upstream)
 
 ## conversational-ux
@@ -442,6 +469,24 @@ provenance. The canonical machine-readable record is `catalog/index.json`.
 - License: MIT (license file: `skills/testing/find-animation-opportunities/LICENSE.txt`)
 - Local modifications: none (byte-identical to upstream)
 
+## fix-layout-shift
+
+- Upstream: [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/fix-layout-shift)
+- Author: Emil Kowalski
+- Upstream path: `skills/fix-layout-shift` at commit `8191efe18fc813cc77854c0b7dc10960d18130fa`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/design-engineering/fix-layout-shift/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
+## forms
+
+- Upstream: [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/forms)
+- Author: Raphael Salaja
+- Upstream path: `skills/forms` at commit `80c0b852733da6a1b992ee0da72f2784c5797eee`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/interaction-design/forms/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
 ## frames
 
 - Upstream: [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/31031e9246a56cadb18e017521ff7e0c16c68050/skills/frames)
@@ -498,6 +543,15 @@ provenance. The canonical machine-readable record is `catalog/index.json`.
 - License: MIT (license file: `skills/visual-design/icons/LICENSE.txt`)
 - Local modifications: none (byte-identical to upstream)
 
+## iconset
+
+- Upstream: [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/iconset)
+- Author: Raphael Salaja
+- Upstream path: `skills/iconset` at commit `80c0b852733da6a1b992ee0da72f2784c5797eee`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/visual-design/iconset/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
 ## image-to-code
 
 - Upstream: [its-thepoe/skills](https://github.com/its-thepoe/skills/tree/3172de431451bbad2958b1fd87a79d1ccd39b0e3/design/image-to-code)
@@ -543,6 +597,15 @@ provenance. The canonical machine-readable record is `catalog/index.json`.
 - Upstream path: `skills/interface-review` at commit `659cc4e5b6df90cfe1f306f5ae1c83fa549e075c`
 - Retrieved: 2026-11-09
 - License: MIT (license file: `skills/design-qa/interface-review/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
+## interrupt-ui
+
+- Upstream: [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/interrupt-ui)
+- Author: Emil Kowalski
+- Upstream path: `skills/interrupt-ui` at commit `8191efe18fc813cc77854c0b7dc10960d18130fa`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/interaction-design/interrupt-ui/LICENSE.txt`)
 - Local modifications: none (byte-identical to upstream)
 
 ## journey-mapper
@@ -612,6 +675,33 @@ provenance. The canonical machine-readable record is `catalog/index.json`.
 - Local modifications:
   - 2026-08-29 (portability): Repository license lives only at repo root (LICENSE), not inside the skill directory. Bundled a copy as LICENSE.txt inside the skill directory so the vendored directory is self-contained. [LICENSE.txt]
 
+## overlays
+
+- Upstream: [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays)
+- Author: Raphael Salaja
+- Upstream path: `skills/overlays` at commit `80c0b852733da6a1b992ee0da72f2784c5797eee`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/interaction-design/overlays/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
+## package-my-work
+
+- Upstream: [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/package-my-work)
+- Author: Raphael Salaja
+- Upstream path: `skills/package-my-work` at commit `80c0b852733da6a1b992ee0da72f2784c5797eee`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/design-engineering/package-my-work/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
+## parallel-concepts
+
+- Upstream: [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/prototyping-testing/skills/parallel-concepts)
+- Author: Owl-Listener
+- Upstream path: `prototyping-testing/skills/parallel-concepts` at commit `42241ae6e1f74a536a731923b4ea3ec24a3a6a43`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/prototyping/parallel-concepts/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
 ## persona
 
 - Upstream: [takechanman1228/claude-persona](https://github.com/takechanman1228/claude-persona/tree/b4be6e641421968943003b84da16327c5c6a14c4/skills/persona)
@@ -667,6 +757,15 @@ provenance. The canonical machine-readable record is `catalog/index.json`.
 - License: MIT (license file: `skills/discovery/product-discovery/LICENSE.txt`)
 - Local modifications: none (byte-identical to upstream)
 
+## product-shot
+
+- Upstream: [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/product-shot)
+- Author: Raphael Salaja
+- Upstream path: `skills/product-shot` at commit `80c0b852733da6a1b992ee0da72f2784c5797eee`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/visual-design/product-shot/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
 ## prototype
 
 - Upstream: [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/5206a950b715e0cabe7043ea0b2304332b91494e/skills/prototype)
@@ -674,6 +773,15 @@ provenance. The canonical machine-readable record is `catalog/index.json`.
 - Upstream path: `skills/prototype` at commit `5206a950b715e0cabe7043ea0b2304332b91494e`
 - Retrieved: 2026-11-09
 - License: MIT (license file: `skills/prototyping/prototype/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
+## qual-quant-triangulation
+
+- Upstream: [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-research/skills/qual-quant-triangulation)
+- Author: Owl-Listener
+- Upstream path: `design-research/skills/qual-quant-triangulation` at commit `42241ae6e1f74a536a731923b4ea3ec24a3a6a43`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/research/qual-quant-triangulation/LICENSE.txt`)
 - Local modifications: none (byte-identical to upstream)
 
 ## redesign-existing-projects
@@ -816,6 +924,24 @@ provenance. The canonical machine-readable record is `catalog/index.json`.
 - License: MIT (license file: `skills/interaction-design/state-machine/LICENSE.txt`)
 - Local modifications: none (byte-identical to upstream)
 
+## states
+
+- Upstream: [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/states)
+- Author: Raphael Salaja
+- Upstream path: `skills/states` at commit `80c0b852733da6a1b992ee0da72f2784c5797eee`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/interaction-design/states/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
+## stress
+
+- Upstream: [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/stress)
+- Author: Raphael Salaja
+- Upstream path: `skills/stress` at commit `80c0b852733da6a1b992ee0da72f2784c5797eee`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/testing/stress/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
 ## survey-design
 
 - Upstream: [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills/tree/20e34c4a587e5eb09fcdf8351fa97b3ad761b31e/design-research/skills/survey-design)
@@ -919,6 +1045,15 @@ provenance. The canonical machine-readable record is `catalog/index.json`.
 - License: MIT (license file: `skills/prototyping/variant/LICENSE.txt`)
 - Local modifications: none (byte-identical to upstream)
 
+## viewport-audit
+
+- Upstream: [jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/db4bc36c5ad3689c880b638a9d97aefee2ce25d4/skills/viewport-audit)
+- Author: Jakub Krehel
+- Upstream path: `skills/viewport-audit` at commit `db4bc36c5ad3689c880b638a9d97aefee2ce25d4`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/design-qa/viewport-audit/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
 ## viewports
 
 - Upstream: [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/31031e9246a56cadb18e017521ff7e0c16c68050/skills/viewports)
@@ -926,6 +1061,15 @@ provenance. The canonical machine-readable record is `catalog/index.json`.
 - Upstream path: `skills/viewports` at commit `31031e9246a56cadb18e017521ff7e0c16c68050`
 - Retrieved: 2026-11-09
 - License: MIT (license file: `skills/design-qa/viewports/LICENSE.txt`)
+- Local modifications: none (byte-identical to upstream)
+
+## vitals
+
+- Upstream: [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/vitals)
+- Author: Raphael Salaja
+- Upstream path: `skills/vitals` at commit `80c0b852733da6a1b992ee0da72f2784c5797eee`
+- Retrieved: 2026-12-12
+- License: MIT (license file: `skills/design-engineering/vitals/LICENSE.txt`)
 - Local modifications: none (byte-identical to upstream)
 
 ## web-artifacts-builder

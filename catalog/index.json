@@ -440,6 +440,72 @@
       "added": "2026-08-29"
     },
     {
+      "id": "qual-quant-triangulation",
+      "name": "qual-quant-triangulation",
+      "description": "Works out what to do when behavioural data and user research disagree. A table maps typical conflicts to likely meanings: abandonment with no reported difficulty, a serious problem with no measured effect, a metric that rose while the experience feels worse, enthusiasm with flat retention, and healthy task metrics with a flat business outcome. It assigns each question to the source that can answer it (what and how often to data, why to research), flags category errors, and weights revealed over stated behaviour. It ends with one narrow resolving study, written with kill conditions for both accounts. Use when the dashboard and interviews point different ways. Triggers on data contradicts research, analytics versus interviews, qualitative and quantitative conflict, stated versus revealed preference, metric improved but users unhappy, triangulation, mixed methods.",
+      "category": "research",
+      "tags": [
+        "user-research",
+        "qualitative",
+        "quantitative",
+        "synthesis",
+        "insights",
+        "hypothesis"
+      ],
+      "triggers": [
+        "analytics and interviews disagree, which is right",
+        "the metric improved but users say it feels worse",
+        "users said they would use it but usage is flat",
+        "how do I reconcile survey results with usage data",
+        "design a study to settle this conflict"
+      ],
+      "inputs": [
+        "Quantitative data and qualitative findings on the same behaviour",
+        "The decision the conflict blocks"
+      ],
+      "outputs": [
+        "Decision on which source to trust for which question",
+        "One resolving study design with kill conditions"
+      ],
+      "path": "skills/research/qual-quant-triangulation",
+      "source": {
+        "type": "third-party",
+        "repository": "Owl-Listener/designer-skills",
+        "url": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-research/skills/qual-quant-triangulation",
+        "author": "Owl-Listener",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "design-research/skills/qual-quant-triangulation",
+        "upstreamCommit": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [],
+      "relatedSkills": [
+        "research-synthesis",
+        "silver-synthesize",
+        "ux-research-workflow",
+        "behavioural-analytics",
+        "product-analytics"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
+    },
+    {
       "id": "research-planning",
       "name": "research-planning",
       "description": "Turns unclear user needs or contested assumptions into a structured research plan. Splits current understanding into known (evidence-backed), assumed, and unknown; converts gaps into 3-5 specific, observable, actionable research questions; matches each question type (what people do / why they struggle / what they need / which approach works / how they compare / who they are) to recommended methods via a lookup table; and requires every plan to address participant diversity, method accessibility, and situational context (stress, distraction, low bandwidth) rather than treating inclusion as optional. Outputs a research plan document with questions, a method/participants/timeline table, inclusion considerations, expected outputs, and the design decisions the research will inform. Explicitly scoped to planning only, not fielding the research.",
@@ -544,7 +610,7 @@
           {
             "date": "2026-08-29",
             "reason": "broken-reference",
-            "description": "Upstream SKILL.md links CONNECTORS.md as ../../CONNECTORS.md, resolving two directories above the plugin's per-skill folder (design/CONNECTORS.md, shared across all six design/ skills) \u2014 a path that falls outside any single vendored skill directory. Rewrote the link to a same-directory relative path (CONNECTORS.md) and bundled a copy of design/CONNECTORS.md into this skill's own directory so it resolves after vendoring.",
+            "description": "Upstream SKILL.md links CONNECTORS.md as ../../CONNECTORS.md, resolving two directories above the plugin's per-skill folder (design/CONNECTORS.md, shared across all six design/ skills) — a path that falls outside any single vendored skill directory. Rewrote the link to a same-directory relative path (CONNECTORS.md) and bundled a copy of design/CONNECTORS.md into this skill's own directory so it resolves after vendoring.",
             "files": [
               "SKILL.md",
               "CONNECTORS.md"
@@ -1561,6 +1627,73 @@
       "added": "2026-08-29"
     },
     {
+      "id": "better-motion",
+      "name": "better-motion",
+      "description": "Decides whether an element should animate at all and, if so, supplies exact values. Frequency rules (keystrokes and hover instant, popular menus close-only animation), duration by size (150ms tooltips, 250ms menus, 350 to 450ms modals), exits shorter than enters, springs with bounce 0, press scale 0.96, entry scale 0.96 to 0.99, 100ms stagger, 4px blur, and transform-origin from the trigger. Recipe files cover transitions, enter and exit, icon cross-fades, shared layoutId animation, measured-height animation, drag with snap points, will-change, LazyMotion features and slow-motion review at one tenth speed. A before-you-finish table maps code patterns to fixes, and a severity ladder ends in Block or Approve. Triggers on animation values, easing, spring, AnimatePresence, layoutId, press scale, transition-all, reduced motion, Motion library.",
+      "category": "interaction-design",
+      "tags": [
+        "motion",
+        "animation",
+        "micro-interactions",
+        "interaction-design",
+        "frontend",
+        "performance"
+      ],
+      "triggers": [
+        "what duration and easing should this animation use",
+        "should this element animate at all",
+        "review the motion in this component",
+        "animate this shared element between two views",
+        "build an icon swap animation"
+      ],
+      "inputs": [
+        "Components or diff with motion code",
+        "Project motion library and tokens"
+      ],
+      "outputs": [
+        "Severity table with Before, After and Why",
+        "Motion code using exact values",
+        "Block or Approve verdict"
+      ],
+      "path": "skills/interaction-design/better-motion",
+      "source": {
+        "type": "third-party",
+        "repository": "jakubkrehel/skills",
+        "url": "https://github.com/jakubkrehel/skills/tree/db4bc36c5ad3689c880b638a9d97aefee2ce25d4/skills/better-motion",
+        "author": "Jakub Krehel",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "skills/better-motion",
+        "upstreamCommit": "db4bc36c5ad3689c880b638a9d97aefee2ce25d4",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [],
+      "relatedSkills": [
+        "animate",
+        "review-animations",
+        "motion-system",
+        "better-accessibility",
+        "better-ui"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
+    },
+    {
       "id": "create-sound",
       "name": "create-sound",
       "description": "Designs interface sound from a prompt, an audio file, or both, emitting a declarative SoundDefinition for @web-kits/audio. Runs a five-step pipeline (detect input mode, pick a base layer from the event class, apply mood adjectives, choose single- vs multi-layer, emit and optionally render a WAV and round-trip-validate); to reverse-engineer a sample it runs an FFT chain extracting fundamental and pitch sweep, ADSR envelope, oscillator waveform, filter cutoff and resonance, post-source effects, LFO modulation and stereo layering. Carries twelve UI event recipes (click, tap, tick, toggle, success, error, complete, notification, swoosh, whoosh, modal open/close) with exact frequencies, envelopes and gains, a nine-adjective mood vocabulary, four layering patterns, and five validation rules covering duration caps, envelope sanity, frequency bounds, a gain budget and schema conformance. Triggers on interface sound, sound design, sound effect, audio feedback, UI sounds, SoundDefinition, WAV, sound sprite.",
@@ -1726,6 +1859,141 @@
       "added": "2026-08-29"
     },
     {
+      "id": "forms",
+      "name": "forms",
+      "description": "Reviews or builds web forms against about 55 named rules, each a broken-versus-replacement pair with a severity. Covers labels above fields and in one hit area, fieldset and legend, rules shown before input, type, inputmode and autocomplete tokens, 16px mobile inputs, accepting pasted and messy input, soft character limits, readonly versus disabled, radio versus select thresholds (15 options), validate on submit with novalidate, error summary at three errors, aria-invalid wiring, unsaved-change guards, IME-safe Enter and sign-in without recall. Reports findings as file:line with rule id, a Rule/Count/Severity table and a Block or Approve verdict. Use when writing or auditing a form, checkout, sign-up or settings page. Triggers on form review, validation errors, input types, required fields, error summary, password field, autocomplete, form audit.",
+      "category": "interaction-design",
+      "tags": [
+        "forms",
+        "error-messages",
+        "a11y",
+        "keyboard",
+        "ui-design",
+        "audit"
+      ],
+      "triggers": [
+        "review this form",
+        "audit my form validation",
+        "how should I show form errors",
+        "fix my signup form inputs",
+        "which input type and autocomplete should this field use",
+        "check this checkout form"
+      ],
+      "inputs": [
+        "Form source files or a running form",
+        "Project form components and tokens"
+      ],
+      "outputs": [
+        "file:line findings with rule ids and severity",
+        "Rule/Count/Severity summary with Block or Approve"
+      ],
+      "path": "skills/interaction-design/forms",
+      "source": {
+        "type": "third-party",
+        "repository": "raphaelsalaja/skills",
+        "url": "https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/forms",
+        "author": "Raphael Salaja",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "skills/forms",
+        "upstreamCommit": "80c0b852733da6a1b992ee0da72f2784c5797eee",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [],
+      "relatedSkills": [
+        "signup",
+        "ux-writing",
+        "better-accessibility",
+        "a11y-check-code",
+        "state-machine"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "interrupt-ui",
+      "name": "interrupt-ui",
+      "description": "Checks that every animation in an app can be interrupted and fixes the ones that cannot. It lists everything that opens, closes or switches (dialogs, menus, drawers, toasts, tabs, accordions) by searching for keyframes, AnimatePresence, isAnimating flags and transition handlers, then interrupts each at about 30% and 70% of its duration while recording computed transform and opacity per frame, looking for a value that jumps in the frame after the click. Extra tests: five toggles in a second, Escape halfway with focus returning, clicking the page while it closes. A cause-to-fix table covers keyframes versus transitions, remounting keys, isAnimating guards, AnimatePresence wait mode, overlays eating clicks and stale timeouts. Output is a table of what was interrupted and what broke. Triggers on interruptible animation, animation jumps, restarts on click, can't close while opening, animation blocks clicks, drawer, AnimatePresence, rapid toggling.",
+      "category": "interaction-design",
+      "tags": [
+        "motion",
+        "animation",
+        "micro-interactions",
+        "interruptibility",
+        "frontend",
+        "state-design"
+      ],
+      "triggers": [
+        "make my animations interruptible",
+        "the menu jumps when I close it while it opens",
+        "clicks are ignored until the animation finishes",
+        "check what happens if I toggle this quickly",
+        "my drawer restarts from zero"
+      ],
+      "inputs": [
+        "A codebase or running app with animated UI",
+        "Optional list of components to test"
+      ],
+      "outputs": [
+        "Table of interruptions, what broke and the fix",
+        "Code fixes with file:line"
+      ],
+      "path": "skills/interaction-design/interrupt-ui",
+      "source": {
+        "type": "third-party",
+        "repository": "emilkowalski/skills",
+        "url": "https://github.com/emilkowalski/skills/tree/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/interrupt-ui",
+        "author": "Emil Kowalski",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "skills/interrupt-ui",
+        "upstreamCommit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [
+        "browser"
+      ],
+      "relatedSkills": [
+        "review-animations",
+        "animate",
+        "improve-animations",
+        "better-motion",
+        "frames"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
+    },
+    {
       "id": "laws-of-ux",
       "name": "laws-of-ux",
       "description": "Improves or critiques any user interface using 30 evidence-based UX principles drawn from cognitive psychology and perception research (Gestalt grouping, Hick's Law, Fitts's Law, Jakob's Law, Miller's Law, aesthetic-usability effect, cognitive load, and more). Provides a 5-step procedure for running a UX pass on a screen: name the symptom, pull the relevant principles, propose a concrete change citing the principle by name, check for conflicts between principles, and flag when testing with real users is still required. reference/laws.md gives each principle's mechanism, concrete application, pitfalls, and a real-world example.",
@@ -1863,6 +2131,75 @@
       "maturity": "stable",
       "status": "verified",
       "added": "2026-08-29"
+    },
+    {
+      "id": "overlays",
+      "name": "overlays",
+      "description": "Rules and code recipes for dialogs, menus, popovers, tooltips, sheets, toasts and banners built on the browser top layer (dialog showModal, popover attribute, popover=hint, closedby, command=request-close, CSS anchor positioning). Specifies focus return, labelled dialogs, visible Close, no stacked dialogs, Cancel-left button order, destructive buttons never default, scroll lock without layout shift, flip-then-shift with 8px clearance, submenu safe-path triangle, tooltips as labels only, bottom sheets under 600px, max three toasts of 4-6 seconds and action toasts that persist. Output is file:line findings with rule ids, severity table and Block or Approve. Use when building or reviewing any overlay. Triggers on modal, dialog, popover, tooltip, toast, dropdown menu, bottom sheet, scroll lock, dismiss.",
+      "category": "interaction-design",
+      "tags": [
+        "ui-design",
+        "interaction-design",
+        "focus-management",
+        "keyboard",
+        "a11y",
+        "audit"
+      ],
+      "triggers": [
+        "review this modal",
+        "build a dialog with the popover API",
+        "my dropdown gets cut off",
+        "how should toasts behave",
+        "fix tooltip on focus",
+        "stop the page jumping when a modal opens"
+      ],
+      "inputs": [
+        "Overlay component source or page",
+        "Project component library and tokens"
+      ],
+      "outputs": [
+        "file:line findings with rule ids and severity",
+        "Code fixes from recipes.md"
+      ],
+      "path": "skills/interaction-design/overlays",
+      "source": {
+        "type": "third-party",
+        "repository": "raphaelsalaja/skills",
+        "url": "https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays",
+        "author": "Raphael Salaja",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "skills/overlays",
+        "upstreamCommit": "80c0b852733da6a1b992ee0da72f2784c5797eee",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [
+        "browser"
+      ],
+      "relatedSkills": [
+        "better-accessibility",
+        "forms",
+        "animate",
+        "viewports",
+        "pick-ui-library"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
     },
     {
       "id": "platform-conventions",
@@ -2026,7 +2363,7 @@
       ],
       "outputs": [
         "a throwaway route rendering every reachable state",
-        "a switcher grouped in the product\u2019s own words",
+        "a switcher grouped in the product’s own words",
         "a list of states the design shows but the code cannot reach"
       ],
       "path": "skills/interaction-design/state-machine",
@@ -2062,6 +2399,73 @@
       "maturity": "experimental",
       "status": "draft",
       "added": "2026-11-09"
+    },
+    {
+      "id": "states",
+      "name": "states",
+      "description": "Design rules for every state a screen can enter besides the happy path, written as about 40 broken-versus-replacement pairs with severity. Covers first-run, cleared and filtered-to-zero empties, no empty flash before load, missing values and grapheme-safe initials, error placement with Retry, retry only on network, 5xx and 429 (up to 3 jittered tries), failure kinds, kept input and drafts, visible rollback, 412 conflicts, stale data, offline queues, session timeout warnings of 20 seconds or more, progress for long work, completion pages and list end or next-page failure. Reports file:line findings and a Block or Approve verdict. Use when designing or reviewing any data-driven surface. Triggers on empty state, error state, loading, offline, retry, stale data, optimistic update, pagination end.",
+      "category": "interaction-design",
+      "tags": [
+        "state-design",
+        "empty-states",
+        "error-states",
+        "loading",
+        "error-recovery",
+        "audit"
+      ],
+      "triggers": [
+        "what states does this screen need",
+        "design the empty state",
+        "how should errors and retry work",
+        "review loading and failure handling",
+        "handle offline and stale data",
+        "what happens at the end of the list"
+      ],
+      "inputs": [
+        "Screen or component source",
+        "List of data sources and failure modes"
+      ],
+      "outputs": [
+        "State inventory with designed or n/a reasons",
+        "file:line findings with rule ids and severity"
+      ],
+      "path": "skills/interaction-design/states",
+      "source": {
+        "type": "third-party",
+        "repository": "raphaelsalaja/skills",
+        "url": "https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/states",
+        "author": "Raphael Salaja",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "skills/states",
+        "upstreamCommit": "80c0b852733da6a1b992ee0da72f2784c5797eee",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [],
+      "relatedSkills": [
+        "state-machine",
+        "break",
+        "forms",
+        "ux-writing",
+        "pre-handoff-review"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
     },
     {
       "id": "algorithmic-art",
@@ -2636,7 +3040,7 @@
       ],
       "outputs": [
         "icon-spec.md measured from the existing set",
-        "new SVG glyphs in the set\u2019s style, built to morph",
+        "new SVG glyphs in the set’s style, built to morph",
         "a single sheet showing the whole set"
       ],
       "path": "skills/visual-design/icons",
@@ -2675,6 +3079,74 @@
       "maturity": "experimental",
       "status": "draft",
       "added": "2026-11-09"
+    },
+    {
+      "id": "iconset",
+      "name": "iconset",
+      "description": "Builds a whole icon library from nothing, or redraws an inherited one as one system. Opens with one question (what kind of icons do you want?) plus at most three follow-ups, then confirms the look on a sample row of about eight hard icons shown in the product's own label font, both themes and every shipped size. Maps eight directions (Technical to Pixel) to stroke, radius, end and join values on a 24 grid, scaled per size, and reads stroke weight from the interface font's stem. Keeps one icon per concept, registers shared parts, ships flat SVGs, tracks each old icon as To Do, Coupled or Removed, and generates components, sprite and catalogue from an SVG tree with one command. Use when a product needs a new icon set or a full icon refresh. Triggers on build an icon set, redraw our icons, icon library, icon style, replace icon font, icon migration, icon catalogue.",
+      "category": "visual-design",
+      "tags": [
+        "iconography",
+        "design-system",
+        "pattern-library",
+        "migration",
+        "documentation",
+        "generation"
+      ],
+      "triggers": [
+        "build us an icon set",
+        "redraw our icons as one system",
+        "replace our old icon font",
+        "what stroke and radius should our icons use",
+        "generate an icon catalogue from the SVGs"
+      ],
+      "inputs": [
+        "a description, screenshot or reference set of the wanted icon style",
+        "the product's existing icons, fonts and icon API"
+      ],
+      "outputs": [
+        "style.md and style.json with the confirmed values",
+        "an SVG tree, manifest and generated components or sprite",
+        "a review page, concept table and migration map"
+      ],
+      "path": "skills/visual-design/iconset",
+      "source": {
+        "type": "third-party",
+        "repository": "raphaelsalaja/skills",
+        "url": "https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/iconset",
+        "author": "Raphael Salaja",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "skills/iconset",
+        "upstreamCommit": "80c0b852733da6a1b992ee0da72f2784c5797eee",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code"
+      ],
+      "dependencies": [
+        "node",
+        "browser"
+      ],
+      "relatedSkills": [
+        "icons",
+        "design-tokens",
+        "design-system-governance",
+        "motion-system"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
     },
     {
       "id": "make-a-deck",
@@ -2744,6 +3216,77 @@
       "maturity": "experimental",
       "status": "verified",
       "added": "2026-08-29"
+    },
+    {
+      "id": "product-shot",
+      "name": "product-shot",
+      "description": "Turns real product screens into launch images and short clips: the live interface is captured sharp, laid back on a plane in 3D and finished like a photograph. A JSON scene sets camera presets (hero, detail, low, mirror, top, flat) by tilt, yaw, roll and zoom, a sharp focus band about 20 percent of the frame deep that blurs to 4 to 7px, one raised layer 20 to 60px above the plane, light falloff, grain 0.07 to 0.11, and saturation 0.6 to 0.8. Rules cover writing the post sentence first, real data, bleeding off two or three edges, one subject per shot, a draft-then-look review, and 2560 by 1440 JPEG for X. Use for feature announcements, hero images and tilted product shots. Triggers on launch image, feature announcement, hero shot, tilted product shot, product screenshot 3D, changelog image, depth of field, social post visuals.",
+      "category": "visual-design",
+      "tags": [
+        "visual-polish",
+        "brand",
+        "motion",
+        "generation",
+        "high-fidelity",
+        "workflow"
+      ],
+      "triggers": [
+        "make a launch image for this feature",
+        "tilted product shot of our dashboard",
+        "hero image from the real UI",
+        "announce this feature on X with visuals",
+        "3D plane screenshot with depth of field"
+      ],
+      "inputs": [
+        "a running page or HTML with selectors for the feature",
+        "the sentence the post announces"
+      ],
+      "outputs": [
+        "PNG or JPEG stills at 2560 by 1440",
+        "MP4 camera-drift clips",
+        "scene JSON files kept beside the images"
+      ],
+      "path": "skills/visual-design/product-shot",
+      "source": {
+        "type": "third-party",
+        "repository": "raphaelsalaja/skills",
+        "url": "https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/product-shot",
+        "author": "Raphael Salaja",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "skills/product-shot",
+        "upstreamCommit": "80c0b852733da6a1b992ee0da72f2784c5797eee",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [
+        "node",
+        "browser",
+        "playwright",
+        "ffmpeg"
+      ],
+      "relatedSkills": [
+        "stageshow",
+        "package-my-work",
+        "better-ui",
+        "frontend-design"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
     },
     {
       "id": "redesign-existing-projects",
@@ -3294,7 +3837,7 @@
           {
             "date": "2026-08-29",
             "reason": "broken-reference",
-            "description": "Upstream SKILL.md links CONNECTORS.md as ../../CONNECTORS.md, resolving two directories above the plugin's per-skill folder (design/CONNECTORS.md, shared across all six design/ skills) \u2014 a path that falls outside any single vendored skill directory. Rewrote the link to a same-directory relative path (CONNECTORS.md) and bundled a copy of design/CONNECTORS.md into this skill's own directory so it resolves after vendoring.",
+            "description": "Upstream SKILL.md links CONNECTORS.md as ../../CONNECTORS.md, resolving two directories above the plugin's per-skill folder (design/CONNECTORS.md, shared across all six design/ skills) — a path that falls outside any single vendored skill directory. Rewrote the link to a same-directory relative path (CONNECTORS.md) and bundled a copy of design/CONNECTORS.md into this skill's own directory so it resolves after vendoring.",
             "files": [
               "SKILL.md",
               "CONNECTORS.md"
@@ -4390,7 +4933,7 @@
     {
       "id": "a11y-critic",
       "name": "a11y-critic",
-      "description": "Reviews accessibility design decisions in an existing component, flow, or interface after automated compliance checks already pass \u2014 catching what axe-core/Pa11y miss: incomplete ARIA patterns, incoherent focus management, and state-communication gaps. Runs a 10-phase protocol (pre-commitment predictions, semantic HTML audit, ARIA pattern compliance, focus management analysis, state communication audit, multi-perspective review across screen-reader/keyboard-only/low-vision/cognitive users) and produces findings with severity (CRITICAL/MAJOR/MINOR/ENHANCEMENT), file:line evidence, affected user group, and a WCAG 2.2 or WAI-ARIA APG citation, ending in a verdict of ACCEPT, ACCEPT-WITH-RESERVATIONS, REVISE, or REJECT.",
+      "description": "Reviews accessibility design decisions in an existing component, flow, or interface after automated compliance checks already pass — catching what axe-core/Pa11y miss: incomplete ARIA patterns, incoherent focus management, and state-communication gaps. Runs a 10-phase protocol (pre-commitment predictions, semantic HTML audit, ARIA pattern compliance, focus management analysis, state communication audit, multi-perspective review across screen-reader/keyboard-only/low-vision/cognitive users) and produces findings with severity (CRITICAL/MAJOR/MINOR/ENHANCEMENT), file:line evidence, affected user group, and a WCAG 2.2 or WAI-ARIA APG citation, ending in a verdict of ACCEPT, ACCEPT-WITH-RESERVATIONS, REVISE, or REJECT.",
       "category": "accessibility",
       "tags": [
         "a11y",
@@ -4525,7 +5068,7 @@
     {
       "id": "a11y-role-audit",
       "name": "a11y-role-audit",
-      "description": "Runs an ARRM-based (W3C WAI Accessibility Requirements-to-Roles Mapping) accessibility review through six responsibility-based lenses \u2014 visual design, UX design, front-end development, content authoring, business analysis, and testing \u2014 to produce findings attributed to the team role best positioned to catch and fix each barrier, rather than a single generic pass/fail. Supports three modes: design review (mockups/specs before implementation), implementation review (code through each role's lens), and finding attribution (assigning ownership of existing accessibility gaps). Findings are rated CRITICAL, MAJOR, MINOR, or ENHANCEMENT (AAA-level).",
+      "description": "Runs an ARRM-based (W3C WAI Accessibility Requirements-to-Roles Mapping) accessibility review through six responsibility-based lenses — visual design, UX design, front-end development, content authoring, business analysis, and testing — to produce findings attributed to the team role best positioned to catch and fix each barrier, rather than a single generic pass/fail. Supports three modes: design review (mockups/specs before implementation), implementation review (code through each role's lens), and finding attribution (assigning ownership of existing accessibility gaps). Findings are rated CRITICAL, MAJOR, MINOR, or ENHANCEMENT (AAA-level).",
       "category": "accessibility",
       "tags": [
         "a11y",
@@ -4728,7 +5271,7 @@
     {
       "id": "perspective-audit",
       "name": "perspective-audit",
-      "description": "Runs a deep, single-dimension accessibility review from one of seven access perspectives \u2014 magnification & reflow, environmental contrast, vestibular & motion sensitivity, auditory access, keyboard & motor access, screen reader & semantic structure, and cognitive & neurodivergent accessibility. Activates only on escalation from a11y-planner or a11y-critic when a perspective is flagged MEDIUM or HIGH alarm level, skipping LOW-rated perspectives entirely ('evidence over assertion'). Loads only the relevant checklist section, reviews source/markup against it, and routes each finding to an ARRM team role with severity (CRITICAL/MAJOR/MINOR/ENHANCEMENT), before issuing a PASS, REVISE, or BLOCK recommendation. Read-only: cannot write or edit files.",
+      "description": "Runs a deep, single-dimension accessibility review from one of seven access perspectives — magnification & reflow, environmental contrast, vestibular & motion sensitivity, auditory access, keyboard & motor access, screen reader & semantic structure, and cognitive & neurodivergent accessibility. Activates only on escalation from a11y-planner or a11y-critic when a perspective is flagged MEDIUM or HIGH alarm level, skipping LOW-rated perspectives entirely ('evidence over assertion'). Loads only the relevant checklist section, reviews source/markup against it, and routes each finding to an ARRM team role with severity (CRITICAL/MAJOR/MINOR/ENHANCEMENT), before issuing a PASS, REVISE, or BLOCK recommendation. Read-only: cannot write or edit files.",
       "category": "accessibility",
       "tags": [
         "a11y",
@@ -4840,7 +5383,7 @@
           {
             "date": "2026-09-14",
             "reason": "translation",
-            "description": "Added English glosses in brackets after French terms in SKILL.md (e.g. \u00ab r\u00e9gion live \u00bb (live region)) so the rule against translating technical tokens reads clearly in English. The French wording, the rule and scripts/ultra11y.mjs are unchanged.",
+            "description": "Added English glosses in brackets after French terms in SKILL.md (e.g. « région live » (live region)) so the rule against translating technical tokens reads clearly in English. The French wording, the rule and scripts/ultra11y.mjs are unchanged.",
             "files": [
               "SKILL.md"
             ]
@@ -4874,7 +5417,7 @@
     {
       "id": "ultra11y",
       "name": "ultra11y",
-      "description": "Audits a repository, site, or page against WCAG 2.2 AA or a pluggable country standard (e.g. RGAA) using a bundled, install-free engine that runs 93 static checks tied to specific success criteria with cross-file JSX/TSX AST analysis, routes rendering-dependent criteria (computed contrast, zoom/reflow, focus visibility) to an optional browser scan tier, and has the agent adjudicate judgment criteria (alt-text relevance, link purpose, reading order) from harvested evidence \u2014 never silently marking a criterion conforming without recorded proof. Produces dated Markdown/HTML conformance reports, per-page criterion grids, PRD-style backlogs, and filed tickets (GitHub/GitLab/Jira), and can also author accessible markup and apply safe automated fixes. Self-benchmarked against the W3C ACT-Rules corpus (125/176 failing examples caught across 40 rules, zero false positives).",
+      "description": "Audits a repository, site, or page against WCAG 2.2 AA or a pluggable country standard (e.g. RGAA) using a bundled, install-free engine that runs 93 static checks tied to specific success criteria with cross-file JSX/TSX AST analysis, routes rendering-dependent criteria (computed contrast, zoom/reflow, focus visibility) to an optional browser scan tier, and has the agent adjudicate judgment criteria (alt-text relevance, link purpose, reading order) from harvested evidence — never silently marking a criterion conforming without recorded proof. Produces dated Markdown/HTML conformance reports, per-page criterion grids, PRD-style backlogs, and filed tickets (GitHub/GitLab/Jira), and can also author accessible markup and apply safe automated fixes. Self-benchmarked against the W3C ACT-Rules corpus (125/176 failing examples caught across 40 rules, zero false positives).",
       "category": "accessibility",
       "tags": [
         "a11y",
@@ -4922,7 +5465,7 @@
           {
             "date": "2026-09-14",
             "reason": "translation",
-            "description": "Added short English glosses in brackets after the first use of each French RGAA term or quoted French tool string in the Markdown prose (e.g. \u00ab \u00e0 \u00e9valuer \u00bb (to be evaluated)), plus a short English explanation after the verbatim French examples in audit.md, ci.md, dynamic.md and pages.md. The French wording itself, code blocks, JSON examples, sample output, references/standards.md (its table already gives English equivalents) and scripts/ultra11y.mjs are unchanged, because they are normative or match real tool output.",
+            "description": "Added short English glosses in brackets after the first use of each French RGAA term or quoted French tool string in the Markdown prose (e.g. « à évaluer » (to be evaluated)), plus a short English explanation after the verbatim French examples in audit.md, ci.md, dynamic.md and pages.md. The French wording itself, code blocks, JSON examples, sample output, references/standards.md (its table already gives English equivalents) and scripts/ultra11y.mjs are unchanged, because they are normative or match real tool output.",
             "files": [
               "SKILL.md",
               "references/audit.md",
@@ -5236,6 +5779,72 @@
       "added": "2026-08-29"
     },
     {
+      "id": "concept-selection",
+      "name": "concept-selection",
+      "description": "Runs the decision that ends a parallel exploration without disguising preference as reasoning. Criteria are written before the options are compared, must be able to fail a concept, and are marked as threshold (fail and out) or trade-off (weighed); a table converts weak criteria such as 'feels modern' into falsifiable ones. Rules: evidence over volume of opinion, state what the winner costs, treat a split result as a priority conflict to escalate, and never graft features from losers. Output is a decision record that notes, for every rejected concept, what it tested, what it lost on and what would bring it back. Use when several directions are alive and one has to win. Triggers on choose a concept, design decision, selection criteria, concept review, decision record, reject options, pick a direction.",
+      "category": "prototyping",
+      "tags": [
+        "prototyping",
+        "design-critique",
+        "prioritization",
+        "decision-records",
+        "variants",
+        "review"
+      ],
+      "triggers": [
+        "help us choose between these design concepts",
+        "write selection criteria before we review options",
+        "record why we rejected the other concepts",
+        "we have three directions and need to pick one",
+        "how do we stop the loudest voice deciding"
+      ],
+      "inputs": [
+        "Set of competing concepts at comparable fidelity",
+        "Brief success criteria and product principles"
+      ],
+      "outputs": [
+        "Criteria marked threshold or trade-off",
+        "Decision record with rejected-concept notes"
+      ],
+      "path": "skills/prototyping/concept-selection",
+      "source": {
+        "type": "third-party",
+        "repository": "Owl-Listener/designer-skills",
+        "url": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/prototyping-testing/skills/concept-selection",
+        "author": "Owl-Listener",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "prototyping-testing/skills/concept-selection",
+        "upstreamCommit": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [],
+      "relatedSkills": [
+        "prototype",
+        "variant",
+        "design-and-refine",
+        "silver-evaluate",
+        "silver-ideate"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
+    },
+    {
       "id": "design-and-refine",
       "name": "design-and-refine",
       "description": "Runs a Design & Refine workflow that explores a UI concept as several genuinely different, runnable code implementations (not static mockups) rendered side by side at a dev-server comparison route, then folds in the user's per-variant feedback through iterative synthesis rounds, and finalizes into persistent DESIGN_PLAN.md (implementation steps, accessibility checks, testing notes) and DESIGN_MEMORY.md (style decisions for future sessions) while cleaning up temporary lab routes and files. Offers a Claude Code plugin path and a self-contained manual playbook for Cursor or other IDEs that detects the project's framework and styling system before generating variants.",
@@ -5374,6 +5983,71 @@
       "maturity": "experimental",
       "status": "verified",
       "added": "2026-08-29"
+    },
+    {
+      "id": "parallel-concepts",
+      "name": "parallel-concepts",
+      "description": "Guides building several genuinely different solutions to one problem at equal effort before committing to any. Concepts must differ in what the user does, not how it looks: sequence, unit of interaction, division of labour between person and system, entry point, and commitment point. Includes the case for parallel over serial iteration (Dow, Glienke and Klemmer 2010), sizing rules (three cheap sketches beat two polished mockups, comparable fidelity, every concept tests something the others do not) and checks against strawmen and unshippable options. It writes the question the set must answer first. Use when one direction is on the table and the team is about to refine it by default. Triggers on parallel prototyping, divergent concepts, explore alternatives, multiple design directions, concept exploration, avoid anchoring, design options.",
+      "category": "prototyping",
+      "tags": [
+        "prototyping",
+        "low-fidelity",
+        "variants",
+        "problem-framing",
+        "design-critique"
+      ],
+      "triggers": [
+        "explore several different design directions",
+        "we only have one idea, how do we diverge",
+        "how many concepts should we sketch",
+        "make the options actually different",
+        "stop us iterating on the first idea"
+      ],
+      "inputs": [
+        "A problem and the solution currently proposed",
+        "Effort or time available"
+      ],
+      "outputs": [
+        "Question the set must answer",
+        "Set of distinct concepts with the dimension each tests"
+      ],
+      "path": "skills/prototyping/parallel-concepts",
+      "source": {
+        "type": "third-party",
+        "repository": "Owl-Listener/designer-skills",
+        "url": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/prototyping-testing/skills/parallel-concepts",
+        "author": "Owl-Listener",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "prototyping-testing/skills/parallel-concepts",
+        "upstreamCommit": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [],
+      "relatedSkills": [
+        "prototype",
+        "variant",
+        "design-and-refine",
+        "silver-ideate",
+        "interactive-prototype"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
     },
     {
       "id": "prototype",
@@ -5608,7 +6282,7 @@
           {
             "date": "2026-08-29",
             "reason": "collision-rename",
-            "description": "Upstream frontmatter name is 'wireframe', which collides with an already-vendored 'wireframe' skill from manalkaff/opendesign selected earlier in this same research pass (research/manifests/wireframe.json). Renamed this skill's id/frontmatter name to 'wireframe-json' to disambiguate \u2014 the two skills do genuinely different things (opendesign's wireframe produces multiple rough divergent low-fi sketches; this one produces one precise, schema-validated, machine-readable wireframe with an editable preview) so both are worth keeping rather than dropping one.",
+            "description": "Upstream frontmatter name is 'wireframe', which collides with an already-vendored 'wireframe' skill from manalkaff/opendesign selected earlier in this same research pass (research/manifests/wireframe.json). Renamed this skill's id/frontmatter name to 'wireframe-json' to disambiguate — the two skills do genuinely different things (opendesign's wireframe produces multiple rough divergent low-fi sketches; this one produces one precise, schema-validated, machine-readable wireframe with an editable preview) so both are worth keeping rather than dropping one.",
             "files": [
               "SKILL.md"
             ]
@@ -5616,7 +6290,7 @@
           {
             "date": "2026-08-29",
             "reason": "broken-reference",
-            "description": "Upstream SKILL.md hard-codes the install path '.claude/skills/wireframe/' when referencing its own sibling files (wireframe-designer.md in Step 2, and wireframe-template.html in the Step 4 python splice command) \u2014 a Claude-Code-specific absolute convention that breaks for any other harness, and would in any case now be wrong after the collision-rename since the installed directory name changes. Rewrote the wireframe-designer.md reference to a same-directory relative path, and replaced the hard-coded template path in the Step 4 script with a '{skill_dir}' placeholder the invoking agent fills in with this skill's own installed directory, with an explanatory sentence added after the code block.",
+            "description": "Upstream SKILL.md hard-codes the install path '.claude/skills/wireframe/' when referencing its own sibling files (wireframe-designer.md in Step 2, and wireframe-template.html in the Step 4 python splice command) — a Claude-Code-specific absolute convention that breaks for any other harness, and would in any case now be wrong after the collision-rename since the installed directory name changes. Rewrote the wireframe-designer.md reference to a same-directory relative path, and replaced the hard-coded template path in the Step 4 script with a '{skill_dir}' placeholder the invoking agent fills in with this skill's own installed directory, with an explanatory sentence added after the code block.",
             "files": [
               "SKILL.md"
             ]
@@ -6129,6 +6803,75 @@
       "added": "2026-08-29"
     },
     {
+      "id": "stress",
+      "name": "stress",
+      "description": "Runs a screen against worst-case data and reports every value that breaks it. Step 1 maps each rendered value to its limit from the schema, database column or API contract. Step 2 builds a seeded fixture with pinned time (2025-06-15T12:00:00Z), loaded through the same boundary as demo data, using Playwright page.route or MSW, with Demo, Worst Case, Empty, One, 1,000 Rows, Slow (3s) and Failed (500) sets. Step 3 pastes exact catalog strings: 64-character email, emoji-skin-tone names, RTL override, Vietnamese and Thai marks, 142%, float error, timezone date edges, accent sorting. Renders in the real container, tests save round trips and keeps the fixture. Triggers on edge cases, long names, worst-case data, overflow, fixtures, mock data, truncation, unicode.",
+      "category": "testing",
+      "tags": [
+        "stress-testing",
+        "design-qa",
+        "frontend",
+        "implementation-quality",
+        "internationalization",
+        "audit"
+      ],
+      "triggers": [
+        "stress test this screen",
+        "what happens with really long names",
+        "test with worst-case data",
+        "does this break with emoji or RTL text",
+        "build a worst-case fixture",
+        "check overflow with real data"
+      ],
+      "inputs": [
+        "A screen or component with its data source",
+        "Validation schema, column or API limits"
+      ],
+      "outputs": [
+        "Value-to-limit map and worst-case fixture kept in the repo",
+        "Per-case screenshots and findings with rule ids"
+      ],
+      "path": "skills/testing/stress",
+      "source": {
+        "type": "third-party",
+        "repository": "raphaelsalaja/skills",
+        "url": "https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/stress",
+        "author": "Raphael Salaja",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "skills/stress",
+        "upstreamCommit": "80c0b852733da6a1b992ee0da72f2784c5797eee",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code"
+      ],
+      "dependencies": [
+        "browser",
+        "playwright"
+      ],
+      "relatedSkills": [
+        "break",
+        "viewports",
+        "state-machine",
+        "states",
+        "interface-review"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
+    },
+    {
       "id": "synthetic-user-testing",
       "name": "synthetic-user-testing",
       "description": "Validates a build by having the agent walk through each key task in character as each defined persona (e.g. a low-vision user at 200% zoom and high contrast, a non-native speaker, someone with a motor impairment) rather than evaluating the interface generically. For each scenario it documents what the persona does, which input method they use, what they perceive at their actual settings, what they would think, and whether the step succeeds, succeeds with difficulty, fails, or is unclear -- then compiles a cross-persona barrier matrix to separate universal barriers from persona-specific ones and friction hotspots. Classifies every finding as Critical (task impossible), Major (significant difficulty), or Minor (rough but doable), and produces a structured report with a ship / fix-and-retest / rethink recommendation. Explicitly positioned as a fast pre-check that surfaces predictable barriers before real usability testing, not a replacement for it.",
@@ -6519,6 +7262,76 @@
       "added": "2026-08-29"
     },
     {
+      "id": "viewport-audit",
+      "name": "viewport-audit",
+      "description": "Sweeps every route of a web app from a 320 px phone to a wide desktop, fixes what breaks, and saves annotated before and after screenshots. A bundled sweep.mjs resizes the page every 40 px and at each project breakpoint (and 1 px below), printing widths where the page scrolls sideways, the deepest offending element, and container-query crossings. Each band edge is then viewed against two checklists: Broken (overflow, clipped or overlapping text, missing navigation) and Awkward (wrapped labels, lone grid items, over 75-character lines, tiny targets). Fixes are constraints only (wrap, cap, shrink, scroll container), never overflow-x hidden or hiding content. It outputs a report.md with red and green outlined screenshots and an overflow regression test. Triggers on responsive audit, breakpoint check, horizontal scroll, mobile layout broken, viewport sweep, 320px, container query, layout at every width.",
+      "category": "design-qa",
+      "tags": [
+        "responsive",
+        "layout",
+        "design-qa",
+        "visual-regression",
+        "cross-browser",
+        "mobile"
+      ],
+      "triggers": [
+        "audit my app at every screen width",
+        "find where the layout breaks between breakpoints",
+        "the page scrolls sideways on mobile",
+        "fix responsive bugs and show before and after",
+        "check my site at 320px up to desktop"
+      ],
+      "inputs": [
+        "A running app URL and its routes",
+        "Project breakpoints from CSS or config"
+      ],
+      "outputs": [
+        "report.md with before/after screenshots",
+        "Layout fixes in code",
+        "Playwright overflow regression test"
+      ],
+      "path": "skills/design-qa/viewport-audit",
+      "source": {
+        "type": "third-party",
+        "repository": "jakubkrehel/skills",
+        "url": "https://github.com/jakubkrehel/skills/tree/db4bc36c5ad3689c880b638a9d97aefee2ce25d4/skills/viewport-audit",
+        "author": "Jakub Krehel",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "skills/viewport-audit",
+        "upstreamCommit": "db4bc36c5ad3689c880b638a9d97aefee2ce25d4",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code"
+      ],
+      "dependencies": [
+        "node",
+        "browser",
+        "playwright"
+      ],
+      "relatedSkills": [
+        "viewports",
+        "better-layout",
+        "better-accessibility",
+        "break",
+        "web-design-reviewer"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
+    },
+    {
       "id": "viewports",
       "name": "viewports",
       "description": "Renders one page at a fixed set of widths and heights and measures each render rather than reasoning about the CSS. Sweeps 320, 375, 768, 1024 and 1440 plus 1px either side of every project breakpoint read from the CSS, Tailwind config or tokens, emulates touch below 1024, then runs an overflow.js probe through the browser evaluate call and treats every result as a candidate until a crop confirms it. Checks sideways page scroll, text clipped without an ellipsis or clamp, controls that only hover reveals, a 812x375 landscape phone where dialog actions must stay reachable, and a 200% root font size at 1024 where boxes must grow without overlap. Returns one screenshot per width with overlay numbers and findings in the same order, each naming its width, with a rule-count-severity summary and a Block/Approve verdict. Triggers on responsive check, breakpoint edges, mobile layout, horizontal scroll, text zoom 200%, hover-only controls, landscape phone, viewport sweep.",
@@ -6646,6 +7459,71 @@
       "maturity": "stable",
       "status": "verified",
       "added": "2026-08-29"
+    },
+    {
+      "id": "behavioural-analytics",
+      "name": "behavioural-analytics",
+      "description": "Reads funnels, retention curves and event data the way a designer must, to locate a problem rather than prove one. It first rules out non-design causes: events that do not mean what their name says, a moved denominator, steps users can skip, a release or campaign on the same date, and a hidden platform split. It then reads the shape: a cliff means something blocks, a slope means the flow is too long, falling-then-flat retention means a real core with a poor first run, and bimodal time-on-task means two populations. Each hypothesis names its segment, the observation that would kill it and the cheapest evidence, ranked by how cheaply it can be killed. Use when handed product data you did not design and asked why people drop off. Triggers on funnel drop-off, retention curve, event data, conversion drop, tracking artefact, time on task, why users leave, analytics review.",
+      "category": "analytics",
+      "tags": [
+        "analytics",
+        "funnel",
+        "retention",
+        "hypothesis",
+        "insights",
+        "quantitative"
+      ],
+      "triggers": [
+        "why are users dropping off in this funnel",
+        "read this retention curve for me",
+        "is this conversion drop a design problem",
+        "what should we look at in our product data",
+        "check whether this funnel number can be trusted"
+      ],
+      "inputs": [
+        "Funnel, retention or event data with tracking definitions",
+        "The drop-off question being asked"
+      ],
+      "outputs": [
+        "Ranked design hypotheses with kill conditions",
+        "List of non-design explanations to rule out first"
+      ],
+      "path": "skills/analytics/behavioural-analytics",
+      "source": {
+        "type": "third-party",
+        "repository": "Owl-Listener/designer-skills",
+        "url": "https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-research/skills/behavioural-analytics",
+        "author": "Owl-Listener",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "design-research/skills/behavioural-analytics",
+        "upstreamCommit": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [],
+      "relatedSkills": [
+        "product-analytics",
+        "instrumentation-plan",
+        "silver-measure",
+        "ux-research-workflow"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
     },
     {
       "id": "experiment-designer",
@@ -7174,7 +8052,7 @@
           {
             "date": "2026-08-29",
             "reason": "broken-reference",
-            "description": "Upstream SKILL.md links CONNECTORS.md as ../../CONNECTORS.md, resolving two directories above the plugin's per-skill folder (design/CONNECTORS.md, shared across all six design/ skills) \u2014 a path that falls outside any single vendored skill directory. Rewrote the link to a same-directory relative path (CONNECTORS.md) and bundled a copy of design/CONNECTORS.md into this skill's own directory so it resolves after vendoring.",
+            "description": "Upstream SKILL.md links CONNECTORS.md as ../../CONNECTORS.md, resolving two directories above the plugin's per-skill folder (design/CONNECTORS.md, shared across all six design/ skills) — a path that falls outside any single vendored skill directory. Rewrote the link to a same-directory relative path (CONNECTORS.md) and bundled a copy of design/CONNECTORS.md into this skill's own directory so it resolves after vendoring.",
             "files": [
               "SKILL.md",
               "CONNECTORS.md"
@@ -7344,6 +8222,78 @@
       "maturity": "experimental",
       "status": "verified",
       "added": "2026-08-29"
+    },
+    {
+      "id": "fix-layout-shift",
+      "name": "fix-layout-shift",
+      "description": "Hunts layout shift across a whole app and fixes the cause of each one. It writes a Playwright harness that loads every route cold on Slow 4G with 4x CPU throttle at 390 and 1440 px, records each Layout Instability entry with the elements that moved and their before and after rectangles, and then drives the main flows to catch shifts after input: error text pushing a button, a label that resizes, counters, scrollbars, banners. Each shift is traced to a cause in a bundled catalog (font metrics, missing image dimensions, async data, skeletons, tabular numbers, hydration, third-party embeds) and fixed by reserving the final size, never by hiding or fading content. Every fix gets a side-by-side before and after video and a severity table (Mis-tap, Jump, Jitter). Use for CLS, jumpy loading or a button that moved before a click. Triggers on layout shift, CLS, jumping content, button moved, janky loading, font swap, skeleton size, flicker on load.",
+      "category": "design-engineering",
+      "tags": [
+        "loading",
+        "layout",
+        "performance",
+        "frontend",
+        "implementation-quality",
+        "audit"
+      ],
+      "triggers": [
+        "find and fix layout shift in my app",
+        "why does my page jump while loading",
+        "the button moved right before I clicked it",
+        "check CLS on every page",
+        "fix the flicker when fonts and images load"
+      ],
+      "inputs": [
+        "A running web app and its routes",
+        "Optional saved login session"
+      ],
+      "outputs": [
+        "Per-route shift report with CLS before and after",
+        "Fixes in code with file:line",
+        "Side-by-side before/after videos"
+      ],
+      "path": "skills/design-engineering/fix-layout-shift",
+      "source": {
+        "type": "third-party",
+        "repository": "emilkowalski/skills",
+        "url": "https://github.com/emilkowalski/skills/tree/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/fix-layout-shift",
+        "author": "Emil Kowalski",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "skills/fix-layout-shift",
+        "upstreamCommit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [
+        "node",
+        "browser",
+        "playwright",
+        "ffmpeg"
+      ],
+      "relatedSkills": [
+        "frames",
+        "viewports",
+        "break",
+        "review-animations",
+        "better-layout"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
     },
     {
       "id": "frames",
@@ -7546,6 +8496,144 @@
       "maturity": "experimental",
       "status": "verified",
       "added": "2026-08-29"
+    },
+    {
+      "id": "package-my-work",
+      "name": "package-my-work",
+      "description": "Records one interaction in a running page as a short, sharp clip for a pull request, changelog, post or portfolio. A JSON shot plan names the page, a frame selector with padding, an optional isolate selector, then steps: wait, move, click, drag, type, press, scroll and zoom. Every frame is rendered against a controlled clock (timers, requestAnimationFrame, CSS and script animations), so the clip holds its frame rate, and each frame is rasterised at output size, 3840 wide at 60fps by default. Rules call for one sentence per clip, 4 to 10 seconds, about 500ms of stillness at the start and 400 to 700ms after each action, one push-in and one pull-out, a pointer that matches the platform (mouse or touch), a draft contact sheet read before the final render, and a loop-friendly ending. Triggers on screen recording, demo clip, record interaction, pull request video, changelog video, portfolio clip, GIF of this component.",
+      "category": "design-engineering",
+      "tags": [
+        "motion",
+        "micro-interactions",
+        "documentation",
+        "handoff",
+        "implementation-quality",
+        "generation"
+      ],
+      "triggers": [
+        "record a clip of this interaction",
+        "my screen recording looks small and blurry",
+        "make a demo video for the PR",
+        "capture this component's animation as MP4",
+        "film the hover and click states"
+      ],
+      "inputs": [
+        "a running page or dev server URL with stable selectors",
+        "the sentence the clip should prove"
+      ],
+      "outputs": [
+        "an MP4 clip, 3840 wide at 60fps by default",
+        "a shot-plan JSON kept beside the clip",
+        "a contact-sheet PNG for review"
+      ],
+      "path": "skills/design-engineering/package-my-work",
+      "source": {
+        "type": "third-party",
+        "repository": "raphaelsalaja/skills",
+        "url": "https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/package-my-work",
+        "author": "Raphael Salaja",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "skills/package-my-work",
+        "upstreamCommit": "80c0b852733da6a1b992ee0da72f2784c5797eee",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [
+        "node",
+        "browser",
+        "playwright",
+        "ffmpeg"
+      ],
+      "relatedSkills": [
+        "product-shot",
+        "frames",
+        "stageshow",
+        "design-handoff"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
+    },
+    {
+      "id": "vitals",
+      "name": "vitals",
+      "description": "Measures how a page loads and proves a fix. Records three cold loads in fresh browser contexts on a production build, 375 by 812 with touch, at 4x CPU throttle and a 562.5ms, 1.6 Mbps network profile, then reports medians against exact budgets: LCP at or under 2.5s, CLS at or under 0.1, INP at or under 200ms. A bundled vitals.js probe returns the LCP element and its four-part breakdown, the worst layout-shift window with sources, long animation frames with their scripts, render-blocking resources, oversized and unsized images and video, fonts, and back/forward cache status. Rules cover fetchpriority on the hero, srcset, reserved space, woff2 subsets, content-visibility and unload listeners. Reports one finding per cause with a Block or Approve verdict. Triggers on slow page load, LCP, CLS, layout shift, core web vitals, hero image priority, render blocking, bfcache.",
+      "category": "design-engineering",
+      "tags": [
+        "performance",
+        "loading",
+        "frontend",
+        "implementation-quality",
+        "metrics",
+        "audit"
+      ],
+      "triggers": [
+        "why is our page slow to load",
+        "measure LCP and CLS on mobile",
+        "the layout jumps while loading",
+        "check core web vitals before and after the fix",
+        "is the hero image loading late"
+      ],
+      "inputs": [
+        "a production or preview URL and a route",
+        "viewport and throttle settings if different from the default"
+      ],
+      "outputs": [
+        "median LCP, CLS, long-task and interaction numbers across three cold loads",
+        "findings with rule ids, causes and severities",
+        "before and after medians with a Block or Approve verdict"
+      ],
+      "path": "skills/design-engineering/vitals",
+      "source": {
+        "type": "third-party",
+        "repository": "raphaelsalaja/skills",
+        "url": "https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/vitals",
+        "author": "Raphael Salaja",
+        "license": "MIT",
+        "licenseFile": "LICENSE.txt",
+        "upstreamPath": "skills/vitals",
+        "upstreamCommit": "80c0b852733da6a1b992ee0da72f2784c5797eee",
+        "retrievedAt": "2026-12-12",
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code"
+      ],
+      "dependencies": [
+        "browser"
+      ],
+      "relatedSkills": [
+        "frames",
+        "viewports",
+        "break",
+        "better-ui"
+      ],
+      "recommended": false,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-12"
     },
     {
       "id": "web-artifacts-builder",

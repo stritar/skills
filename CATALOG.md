@@ -2,7 +2,7 @@
 
 <!-- GENERATED FILE — do not edit. Source of truth: catalog/index.json. Regenerate with `npm run catalog:build`. -->
 
-113 skills (105 vendored third-party, 8 original).
+129 skills (121 vendored third-party, 8 original).
 
 Search locally instead of reading this whole file: `npm run search -- "your query"`. The machine-readable index is [catalog/index.json](catalog/index.json).
 
@@ -11,21 +11,21 @@ Search locally instead of reading this whole file: `npm run search -- "your quer
 - [Start here](#start-here)
 - [Suggested bundles](#suggested-bundles)
 - [Discovery](#discovery) (2)
-- [User research](#user-research) (12)
+- [User research](#user-research) (13)
 - [Product strategy](#product-strategy) (2)
 - [Information architecture](#information-architecture) (2)
-- [Interaction design](#interaction-design) (12)
-- [Visual design](#visual-design) (15)
+- [Interaction design](#interaction-design) (17)
+- [Visual design](#visual-design) (17)
 - [Design systems](#design-systems) (14)
 - [Accessibility](#accessibility) (11)
 - [Content design](#content-design) (4)
-- [Prototyping](#prototyping) (6)
-- [Testing and evaluation](#testing-and-evaluation) (9)
-- [Design QA](#design-qa) (6)
-- [Product analytics](#product-analytics) (4)
+- [Prototyping](#prototyping) (8)
+- [Testing and evaluation](#testing-and-evaluation) (10)
+- [Design QA](#design-qa) (7)
+- [Product analytics](#product-analytics) (5)
 - [Agentic and AI-native UI](#agentic-and-ai-native-ui) (2)
 - [Ethics and safety](#ethics-and-safety) (1)
-- [Design engineering](#design-engineering) (7)
+- [Design engineering](#design-engineering) (10)
 - [Orchestration](#orchestration) (4)
 - [Recommended defaults](#recommended-defaults)
 - [Alphabetical index](#alphabetical-index)
@@ -140,6 +140,20 @@ Builds reusable synthetic consumer persona panels and runs agent-separated quali
 - **Status**: verified, experimental
 - **Tags**: personas, surveys, qualitative, quantitative, synthesis, segmentation
 - **Related**: `inclusive-personas`, `synthetic-user-testing`, `user-research-cookiy`
+
+### `qual-quant-triangulation`
+
+Works out what to do when behavioural data and user research disagree. A table maps typical conflicts to likely meanings: abandonment with no reported difficulty, a serious problem with no measured effect, a metric that rose while the experience feels worse, enthusiasm with flat retention, and healthy task metrics with a flat business outcome. It assigns each question to the source that can answer it (what and how often to data, why to research), flags category errors, and weights revealed over stated behaviour. It ends with one narrow resolving study, written with kill conditions for both accounts. Use when the dashboard and interviews point different ways. Triggers on data contradicts research, analytics versus interviews, qualitative and quantitative conflict, stated versus revealed preference, metric improved but users unhappy, triangulation, mixed methods.
+
+- **Path**: [skills/research/qual-quant-triangulation/SKILL.md](skills/research/qual-quant-triangulation/SKILL.md)
+- **Use when**: analytics and interviews disagree, which is right; the metric improved but users say it feels worse; users said they would use it but usage is flat; how do I reconcile survey results with usage data; design a study to settle this conflict
+- **Inputs**: Quantitative data and qualitative findings on the same behaviour, The decision the conflict blocks
+- **Outputs**: Decision on which source to trust for which question, One resolving study design with kill conditions
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: third-party — [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-research/skills/qual-quant-triangulation) @ `42241ae` by Owl-Listener, MIT
+- **Status**: draft, experimental
+- **Tags**: user-research, qualitative, quantitative, synthesis, insights, hypothesis
+- **Related**: `research-synthesis`, `silver-synthesize`, `ux-research-workflow`, `behavioural-analytics`, `product-analytics`
 
 ### `research-planning` ⭐
 
@@ -391,6 +405,20 @@ Audits and designs iOS/macOS/watchOS/visionOS interfaces against the Apple Human
 - **Tags**: a11y, wcag, contrast, mobile, desktop, ui-design, interaction-design, audit, design-review
 - **Related**: `apple-design`, `platform-conventions`
 
+### `better-motion`
+
+Decides whether an element should animate at all and, if so, supplies exact values. Frequency rules (keystrokes and hover instant, popular menus close-only animation), duration by size (150ms tooltips, 250ms menus, 350 to 450ms modals), exits shorter than enters, springs with bounce 0, press scale 0.96, entry scale 0.96 to 0.99, 100ms stagger, 4px blur, and transform-origin from the trigger. Recipe files cover transitions, enter and exit, icon cross-fades, shared layoutId animation, measured-height animation, drag with snap points, will-change, LazyMotion features and slow-motion review at one tenth speed. A before-you-finish table maps code patterns to fixes, and a severity ladder ends in Block or Approve. Triggers on animation values, easing, spring, AnimatePresence, layoutId, press scale, transition-all, reduced motion, Motion library.
+
+- **Path**: [skills/interaction-design/better-motion/SKILL.md](skills/interaction-design/better-motion/SKILL.md)
+- **Use when**: what duration and easing should this animation use; should this element animate at all; review the motion in this component; animate this shared element between two views; build an icon swap animation
+- **Inputs**: Components or diff with motion code, Project motion library and tokens
+- **Outputs**: Severity table with Before, After and Why, Motion code using exact values, Block or Approve verdict
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: third-party — [jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/db4bc36c5ad3689c880b638a9d97aefee2ce25d4/skills/better-motion) @ `db4bc36` by Jakub Krehel, MIT
+- **Status**: draft, experimental
+- **Tags**: motion, animation, micro-interactions, interaction-design, frontend, performance
+- **Related**: `animate`, `review-animations`, `motion-system`, `better-accessibility`, `better-ui`
+
 ### `create-sound` ⭐
 
 Designs interface sound from a prompt, an audio file, or both, emitting a declarative SoundDefinition for @web-kits/audio. Runs a five-step pipeline (detect input mode, pick a base layer from the event class, apply mood adjectives, choose single- vs multi-layer, emit and optionally render a WAV and round-trip-validate); to reverse-engineer a sample it runs an FFT chain extracting fundamental and pitch sweep, ADSR envelope, oscillator waveform, filter cutoff and resonance, post-source effects, LFO modulation and stereo layering. Carries twelve UI event recipes (click, tap, tick, toggle, success, error, complete, notification, swoosh, whoosh, modal open/close) with exact frequencies, envelopes and gains, a nine-adjective mood vocabulary, four layering patterns, and five validation rules covering duration caps, envelope sanity, frequency bounds, a gain budget and schema conformance. Triggers on interface sound, sound design, sound effect, audio feedback, UI sounds, SoundDefinition, WAV, sound sprite.
@@ -420,6 +448,35 @@ Runs a context-weighted motion and interaction design audit through three named 
 - **Tags**: micro-interactions, motion, animation, interaction-design, a11y, performance
 - **Related**: `animate`, `review-animations`, `motion-system`
 
+### `forms`
+
+Reviews or builds web forms against about 55 named rules, each a broken-versus-replacement pair with a severity. Covers labels above fields and in one hit area, fieldset and legend, rules shown before input, type, inputmode and autocomplete tokens, 16px mobile inputs, accepting pasted and messy input, soft character limits, readonly versus disabled, radio versus select thresholds (15 options), validate on submit with novalidate, error summary at three errors, aria-invalid wiring, unsaved-change guards, IME-safe Enter and sign-in without recall. Reports findings as file:line with rule id, a Rule/Count/Severity table and a Block or Approve verdict. Use when writing or auditing a form, checkout, sign-up or settings page. Triggers on form review, validation errors, input types, required fields, error summary, password field, autocomplete, form audit.
+
+- **Path**: [skills/interaction-design/forms/SKILL.md](skills/interaction-design/forms/SKILL.md)
+- **Use when**: review this form; audit my form validation; how should I show form errors; fix my signup form inputs; which input type and autocomplete should this field use; check this checkout form
+- **Inputs**: Form source files or a running form, Project form components and tokens
+- **Outputs**: file:line findings with rule ids and severity, Rule/Count/Severity summary with Block or Approve
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: third-party — [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/forms) @ `80c0b85` by Raphael Salaja, MIT
+- **Status**: draft, experimental
+- **Tags**: forms, error-messages, a11y, keyboard, ui-design, audit
+- **Related**: `signup`, `ux-writing`, `better-accessibility`, `a11y-check-code`, `state-machine`
+
+### `interrupt-ui`
+
+Checks that every animation in an app can be interrupted and fixes the ones that cannot. It lists everything that opens, closes or switches (dialogs, menus, drawers, toasts, tabs, accordions) by searching for keyframes, AnimatePresence, isAnimating flags and transition handlers, then interrupts each at about 30% and 70% of its duration while recording computed transform and opacity per frame, looking for a value that jumps in the frame after the click. Extra tests: five toggles in a second, Escape halfway with focus returning, clicking the page while it closes. A cause-to-fix table covers keyframes versus transitions, remounting keys, isAnimating guards, AnimatePresence wait mode, overlays eating clicks and stale timeouts. Output is a table of what was interrupted and what broke. Triggers on interruptible animation, animation jumps, restarts on click, can't close while opening, animation blocks clicks, drawer, AnimatePresence, rapid toggling.
+
+- **Path**: [skills/interaction-design/interrupt-ui/SKILL.md](skills/interaction-design/interrupt-ui/SKILL.md)
+- **Use when**: make my animations interruptible; the menu jumps when I close it while it opens; clicks are ignored until the animation finishes; check what happens if I toggle this quickly; my drawer restarts from zero
+- **Inputs**: A codebase or running app with animated UI, Optional list of components to test
+- **Outputs**: Table of interruptions, what broke and the fix, Code fixes with file:line
+- **Dependencies**: browser
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: third-party — [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/interrupt-ui) @ `8191efe` by Emil Kowalski, MIT
+- **Status**: draft, experimental
+- **Tags**: motion, animation, micro-interactions, interruptibility, frontend, state-design
+- **Related**: `review-animations`, `animate`, `improve-animations`, `better-motion`, `frames`
+
 ### `laws-of-ux` ⭐
 
 Improves or critiques any user interface using 30 evidence-based UX principles drawn from cognitive psychology and perception research (Gestalt grouping, Hick's Law, Fitts's Law, Jakob's Law, Miller's Law, aesthetic-usability effect, cognitive load, and more). Provides a 5-step procedure for running a UX pass on a screen: name the symptom, pull the relevant principles, propose a concrete change citing the principle by name, check for conflicts between principles, and flag when testing with real users is still required. reference/laws.md gives each principle's mechanism, concrete application, pitfalls, and a real-world example.
@@ -447,6 +504,21 @@ Designs and audits post-signup onboarding and activation: picks an activation mo
 - **Status**: verified, stable, recommended default
 - **Tags**: onboarding, empty-states, activation, retention, state-design
 - **Related**: `signup`, `laws-of-ux`, `better-writing`
+
+### `overlays`
+
+Rules and code recipes for dialogs, menus, popovers, tooltips, sheets, toasts and banners built on the browser top layer (dialog showModal, popover attribute, popover=hint, closedby, command=request-close, CSS anchor positioning). Specifies focus return, labelled dialogs, visible Close, no stacked dialogs, Cancel-left button order, destructive buttons never default, scroll lock without layout shift, flip-then-shift with 8px clearance, submenu safe-path triangle, tooltips as labels only, bottom sheets under 600px, max three toasts of 4-6 seconds and action toasts that persist. Output is file:line findings with rule ids, severity table and Block or Approve. Use when building or reviewing any overlay. Triggers on modal, dialog, popover, tooltip, toast, dropdown menu, bottom sheet, scroll lock, dismiss.
+
+- **Path**: [skills/interaction-design/overlays/SKILL.md](skills/interaction-design/overlays/SKILL.md)
+- **Use when**: review this modal; build a dialog with the popover API; my dropdown gets cut off; how should toasts behave; fix tooltip on focus; stop the page jumping when a modal opens
+- **Inputs**: Overlay component source or page, Project component library and tokens
+- **Outputs**: file:line findings with rule ids and severity, Code fixes from recipes.md
+- **Dependencies**: browser
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: third-party — [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/overlays) @ `80c0b85` by Raphael Salaja, MIT
+- **Status**: draft, experimental
+- **Tags**: ui-design, interaction-design, focus-management, keyboard, a11y, audit
+- **Related**: `better-accessibility`, `forms`, `animate`, `viewports`, `pick-ui-library`
 
 ### `platform-conventions` ⭐
 
@@ -489,6 +561,20 @@ Renders every state one component can actually reach on a throwaway page, with m
 - **Status**: draft, experimental
 - **Tags**: state-design, empty-states, loading, error-states, prototyping
 - **Related**: `break`, `variant`
+
+### `states`
+
+Design rules for every state a screen can enter besides the happy path, written as about 40 broken-versus-replacement pairs with severity. Covers first-run, cleared and filtered-to-zero empties, no empty flash before load, missing values and grapheme-safe initials, error placement with Retry, retry only on network, 5xx and 429 (up to 3 jittered tries), failure kinds, kept input and drafts, visible rollback, 412 conflicts, stale data, offline queues, session timeout warnings of 20 seconds or more, progress for long work, completion pages and list end or next-page failure. Reports file:line findings and a Block or Approve verdict. Use when designing or reviewing any data-driven surface. Triggers on empty state, error state, loading, offline, retry, stale data, optimistic update, pagination end.
+
+- **Path**: [skills/interaction-design/states/SKILL.md](skills/interaction-design/states/SKILL.md)
+- **Use when**: what states does this screen need; design the empty state; how should errors and retry work; review loading and failure handling; handle offline and stale data; what happens at the end of the list
+- **Inputs**: Screen or component source, List of data sources and failure modes
+- **Outputs**: State inventory with designed or n/a reasons, file:line findings with rule ids and severity
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: third-party — [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/states) @ `80c0b85` by Raphael Salaja, MIT
+- **Status**: draft, experimental
+- **Tags**: state-design, empty-states, error-states, loading, error-recovery, audit
+- **Related**: `state-machine`, `break`, `forms`, `ux-writing`, `pre-handoff-review`
 
 ## Visual design
 
@@ -620,6 +706,21 @@ Draws the glyphs a project icon set is missing, in that set's own measured style
 - **Tags**: iconography, visual-polish, illustration, design-system
 - **Related**: `better-ui`, `diagram-design`
 
+### `iconset`
+
+Builds a whole icon library from nothing, or redraws an inherited one as one system. Opens with one question (what kind of icons do you want?) plus at most three follow-ups, then confirms the look on a sample row of about eight hard icons shown in the product's own label font, both themes and every shipped size. Maps eight directions (Technical to Pixel) to stroke, radius, end and join values on a 24 grid, scaled per size, and reads stroke weight from the interface font's stem. Keeps one icon per concept, registers shared parts, ships flat SVGs, tracks each old icon as To Do, Coupled or Removed, and generates components, sprite and catalogue from an SVG tree with one command. Use when a product needs a new icon set or a full icon refresh. Triggers on build an icon set, redraw our icons, icon library, icon style, replace icon font, icon migration, icon catalogue.
+
+- **Path**: [skills/visual-design/iconset/SKILL.md](skills/visual-design/iconset/SKILL.md)
+- **Use when**: build us an icon set; redraw our icons as one system; replace our old icon font; what stroke and radius should our icons use; generate an icon catalogue from the SVGs
+- **Inputs**: a description, screenshot or reference set of the wanted icon style, the product's existing icons, fonts and icon API
+- **Outputs**: style.md and style.json with the confirmed values, an SVG tree, manifest and generated components or sprite, a review page, concept table and migration map
+- **Dependencies**: node, browser
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code
+- **Source**: third-party — [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/iconset) @ `80c0b85` by Raphael Salaja, MIT
+- **Status**: draft, experimental
+- **Tags**: iconography, design-system, pattern-library, migration, documentation, generation
+- **Related**: `icons`, `design-tokens`, `design-system-governance`, `motion-system`
+
 ### `make-a-deck`
 
 Shifts the agent into presentation-designer mode for slide decks: fixed 1920x1080 canvas per slide, named CSS type-scale and spacing constants instead of ad-hoc pixel values, an intake step for length/audience/delivery mode, a chapter-driven title-writing discipline (write and review the full title sequence as a standalone artifact before building any slide), rules for content density, visual variety across slide types, pixel-level parallelism of repeated chrome, and image-handling modes (full-bleed, aspect-fit, contrasting background). Lists forbidden deck tropes (takeaway boxes, accent-border call-outs, emoji-as-iconography, self-drawn SVGs, default gradient washes) and AI-sounding title phrasing to refuse.
@@ -633,6 +734,21 @@ Shifts the agent into presentation-designer mode for slide decks: fixed 1920x108
 - **Status**: verified, experimental
 - **Tags**: typography, layout, visual-hierarchy, spacing, grids
 - **Related**: `canvas-design`
+
+### `product-shot`
+
+Turns real product screens into launch images and short clips: the live interface is captured sharp, laid back on a plane in 3D and finished like a photograph. A JSON scene sets camera presets (hero, detail, low, mirror, top, flat) by tilt, yaw, roll and zoom, a sharp focus band about 20 percent of the frame deep that blurs to 4 to 7px, one raised layer 20 to 60px above the plane, light falloff, grain 0.07 to 0.11, and saturation 0.6 to 0.8. Rules cover writing the post sentence first, real data, bleeding off two or three edges, one subject per shot, a draft-then-look review, and 2560 by 1440 JPEG for X. Use for feature announcements, hero images and tilted product shots. Triggers on launch image, feature announcement, hero shot, tilted product shot, product screenshot 3D, changelog image, depth of field, social post visuals.
+
+- **Path**: [skills/visual-design/product-shot/SKILL.md](skills/visual-design/product-shot/SKILL.md)
+- **Use when**: make a launch image for this feature; tilted product shot of our dashboard; hero image from the real UI; announce this feature on X with visuals; 3D plane screenshot with depth of field
+- **Inputs**: a running page or HTML with selectors for the feature, the sentence the post announces
+- **Outputs**: PNG or JPEG stills at 2560 by 1440, MP4 camera-drift clips, scene JSON files kept beside the images
+- **Dependencies**: node, browser, playwright, ffmpeg
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: third-party — [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/product-shot) @ `80c0b85` by Raphael Salaja, MIT
+- **Status**: draft, experimental
+- **Tags**: visual-polish, brand, motion, generation, high-fidelity, workflow
+- **Related**: `stageshow`, `package-my-work`, `better-ui`, `frontend-design`
 
 ### `redesign-existing-projects`
 
@@ -1134,6 +1250,20 @@ Writes and edits user-centered, accessible interface copy (buttons, labels, erro
 
 ## Prototyping
 
+### `concept-selection`
+
+Runs the decision that ends a parallel exploration without disguising preference as reasoning. Criteria are written before the options are compared, must be able to fail a concept, and are marked as threshold (fail and out) or trade-off (weighed); a table converts weak criteria such as 'feels modern' into falsifiable ones. Rules: evidence over volume of opinion, state what the winner costs, treat a split result as a priority conflict to escalate, and never graft features from losers. Output is a decision record that notes, for every rejected concept, what it tested, what it lost on and what would bring it back. Use when several directions are alive and one has to win. Triggers on choose a concept, design decision, selection criteria, concept review, decision record, reject options, pick a direction.
+
+- **Path**: [skills/prototyping/concept-selection/SKILL.md](skills/prototyping/concept-selection/SKILL.md)
+- **Use when**: help us choose between these design concepts; write selection criteria before we review options; record why we rejected the other concepts; we have three directions and need to pick one; how do we stop the loudest voice deciding
+- **Inputs**: Set of competing concepts at comparable fidelity, Brief success criteria and product principles
+- **Outputs**: Criteria marked threshold or trade-off, Decision record with rejected-concept notes
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: third-party — [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/prototyping-testing/skills/concept-selection) @ `42241ae` by Owl-Listener, MIT
+- **Status**: draft, experimental
+- **Tags**: prototyping, design-critique, prioritization, decision-records, variants, review
+- **Related**: `prototype`, `variant`, `design-and-refine`, `silver-evaluate`, `silver-ideate`
+
 ### `design-and-refine`
 
 Runs a Design & Refine workflow that explores a UI concept as several genuinely different, runnable code implementations (not static mockups) rendered side by side at a dev-server comparison route, then folds in the user's per-variant feedback through iterative synthesis rounds, and finalizes into persistent DESIGN_PLAN.md (implementation steps, accessibility checks, testing notes) and DESIGN_MEMORY.md (style decisions for future sessions) while cleaning up temporary lab routes and files. Offers a Claude Code plugin path and a self-contained manual playbook for Cursor or other IDEs that detects the project's framework and styling system before generating variants.
@@ -1161,6 +1291,20 @@ Builds one working, clickable prototype that behaves like a real app rather than
 - **Status**: verified, experimental
 - **Tags**: prototyping, interactive-prototype, high-fidelity, state-design
 - **Related**: `prototype`, `wireframe`
+
+### `parallel-concepts`
+
+Guides building several genuinely different solutions to one problem at equal effort before committing to any. Concepts must differ in what the user does, not how it looks: sequence, unit of interaction, division of labour between person and system, entry point, and commitment point. Includes the case for parallel over serial iteration (Dow, Glienke and Klemmer 2010), sizing rules (three cheap sketches beat two polished mockups, comparable fidelity, every concept tests something the others do not) and checks against strawmen and unshippable options. It writes the question the set must answer first. Use when one direction is on the table and the team is about to refine it by default. Triggers on parallel prototyping, divergent concepts, explore alternatives, multiple design directions, concept exploration, avoid anchoring, design options.
+
+- **Path**: [skills/prototyping/parallel-concepts/SKILL.md](skills/prototyping/parallel-concepts/SKILL.md)
+- **Use when**: explore several different design directions; we only have one idea, how do we diverge; how many concepts should we sketch; make the options actually different; stop us iterating on the first idea
+- **Inputs**: A problem and the solution currently proposed, Effort or time available
+- **Outputs**: Question the set must answer, Set of distinct concepts with the dimension each tests
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: third-party — [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/prototyping-testing/skills/parallel-concepts) @ `42241ae` by Owl-Listener, MIT
+- **Status**: draft, experimental
+- **Tags**: prototyping, low-fidelity, variants, problem-framing, design-critique
+- **Related**: `prototype`, `variant`, `design-and-refine`, `silver-ideate`, `interactive-prototype`
 
 ### `prototype`
 
@@ -1322,6 +1466,21 @@ Runs a usability test, expert review, or feedback evaluation distinct from deter
 - **Tags**: usability-testing, heuristic-evaluation, design-critique, expert-review, severity
 - **Related**: `silver-ideate`, `silver-measure`, `interface-review`
 
+### `stress`
+
+Runs a screen against worst-case data and reports every value that breaks it. Step 1 maps each rendered value to its limit from the schema, database column or API contract. Step 2 builds a seeded fixture with pinned time (2025-06-15T12:00:00Z), loaded through the same boundary as demo data, using Playwright page.route or MSW, with Demo, Worst Case, Empty, One, 1,000 Rows, Slow (3s) and Failed (500) sets. Step 3 pastes exact catalog strings: 64-character email, emoji-skin-tone names, RTL override, Vietnamese and Thai marks, 142%, float error, timezone date edges, accent sorting. Renders in the real container, tests save round trips and keeps the fixture. Triggers on edge cases, long names, worst-case data, overflow, fixtures, mock data, truncation, unicode.
+
+- **Path**: [skills/testing/stress/SKILL.md](skills/testing/stress/SKILL.md)
+- **Use when**: stress test this screen; what happens with really long names; test with worst-case data; does this break with emoji or RTL text; build a worst-case fixture; check overflow with real data
+- **Inputs**: A screen or component with its data source, Validation schema, column or API limits
+- **Outputs**: Value-to-limit map and worst-case fixture kept in the repo, Per-case screenshots and findings with rule ids
+- **Dependencies**: browser, playwright
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code
+- **Source**: third-party — [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/stress) @ `80c0b85` by Raphael Salaja, MIT
+- **Status**: draft, experimental
+- **Tags**: stress-testing, design-qa, frontend, implementation-quality, internationalization, audit
+- **Related**: `break`, `viewports`, `state-machine`, `states`, `interface-review`
+
 ### `synthetic-user-testing`
 
 Validates a build by having the agent walk through each key task in character as each defined persona (e.g. a low-vision user at 200% zoom and high contrast, a non-native speaker, someone with a motor impairment) rather than evaluating the interface generically. For each scenario it documents what the persona does, which input method they use, what they perceive at their actual settings, what they would think, and whether the step succeeds, succeeds with difficulty, fails, or is unclear -- then compiles a cross-persona barrier matrix to separate universal barriers from persona-specific ones and friction hotspots. Classifies every finding as Critical (task impossible), Major (significant difficulty), or Minor (rough but doable), and produces a structured report with a ship / fix-and-retest / rethink recommendation. Explicitly positioned as a fast pre-check that surfaces predictable barriers before real usability testing, not a replacement for it.
@@ -1408,6 +1567,21 @@ Reviews animation and motion code (a diff or a component) against ten non-negoti
 - **Tags**: design-review, pr-review, motion, animation, severity, design-qa
 - **Related**: `animate`, `better-ui`, `better-interface`
 
+### `viewport-audit`
+
+Sweeps every route of a web app from a 320 px phone to a wide desktop, fixes what breaks, and saves annotated before and after screenshots. A bundled sweep.mjs resizes the page every 40 px and at each project breakpoint (and 1 px below), printing widths where the page scrolls sideways, the deepest offending element, and container-query crossings. Each band edge is then viewed against two checklists: Broken (overflow, clipped or overlapping text, missing navigation) and Awkward (wrapped labels, lone grid items, over 75-character lines, tiny targets). Fixes are constraints only (wrap, cap, shrink, scroll container), never overflow-x hidden or hiding content. It outputs a report.md with red and green outlined screenshots and an overflow regression test. Triggers on responsive audit, breakpoint check, horizontal scroll, mobile layout broken, viewport sweep, 320px, container query, layout at every width.
+
+- **Path**: [skills/design-qa/viewport-audit/SKILL.md](skills/design-qa/viewport-audit/SKILL.md)
+- **Use when**: audit my app at every screen width; find where the layout breaks between breakpoints; the page scrolls sideways on mobile; fix responsive bugs and show before and after; check my site at 320px up to desktop
+- **Inputs**: A running app URL and its routes, Project breakpoints from CSS or config
+- **Outputs**: report.md with before/after screenshots, Layout fixes in code, Playwright overflow regression test
+- **Dependencies**: node, browser, playwright
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code
+- **Source**: third-party — [jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/db4bc36c5ad3689c880b638a9d97aefee2ce25d4/skills/viewport-audit) @ `db4bc36` by Jakub Krehel, MIT
+- **Status**: draft, experimental
+- **Tags**: responsive, layout, design-qa, visual-regression, cross-browser, mobile
+- **Related**: `viewports`, `better-layout`, `better-accessibility`, `break`, `web-design-reviewer`
+
 ### `viewports`
 
 Renders one page at a fixed set of widths and heights and measures each render rather than reasoning about the CSS. Sweeps 320, 375, 768, 1024 and 1440 plus 1px either side of every project breakpoint read from the CSS, Tailwind config or tokens, emulates touch below 1024, then runs an overflow.js probe through the browser evaluate call and treats every result as a candidate until a crop confirms it. Checks sideways page scroll, text clipped without an ellipsis or clamp, controls that only hover reveals, a 812x375 landscape phone where dialog actions must stay reachable, and a 200% root font size at 1024 where boxes must grow without overlap. Returns one screenshot per width with overlay numbers and findings in the same order, each naming its width, with a rule-count-severity summary and a Block/Approve verdict. Triggers on responsive check, breakpoint edges, mobile layout, horizontal scroll, text zoom 200%, hover-only controls, landscape phone, viewport sweep.
@@ -1438,6 +1612,20 @@ Drives a four-phase live visual QA loop against a running website or web app (st
 - **Related**: `frontend-design-review`, `design-review`
 
 ## Product analytics
+
+### `behavioural-analytics`
+
+Reads funnels, retention curves and event data the way a designer must, to locate a problem rather than prove one. It first rules out non-design causes: events that do not mean what their name says, a moved denominator, steps users can skip, a release or campaign on the same date, and a hidden platform split. It then reads the shape: a cliff means something blocks, a slope means the flow is too long, falling-then-flat retention means a real core with a poor first run, and bimodal time-on-task means two populations. Each hypothesis names its segment, the observation that would kill it and the cheapest evidence, ranked by how cheaply it can be killed. Use when handed product data you did not design and asked why people drop off. Triggers on funnel drop-off, retention curve, event data, conversion drop, tracking artefact, time on task, why users leave, analytics review.
+
+- **Path**: [skills/analytics/behavioural-analytics/SKILL.md](skills/analytics/behavioural-analytics/SKILL.md)
+- **Use when**: why are users dropping off in this funnel; read this retention curve for me; is this conversion drop a design problem; what should we look at in our product data; check whether this funnel number can be trusted
+- **Inputs**: Funnel, retention or event data with tracking definitions, The drop-off question being asked
+- **Outputs**: Ranked design hypotheses with kill conditions, List of non-design explanations to rule out first
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: third-party — [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills/tree/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-research/skills/behavioural-analytics) @ `42241ae` by Owl-Listener, MIT
+- **Status**: draft, experimental
+- **Tags**: analytics, funnel, retention, hypothesis, insights, quantitative
+- **Related**: `product-analytics`, `instrumentation-plan`, `silver-measure`, `ux-research-workflow`
 
 ### `experiment-designer` ⭐
 
@@ -1589,6 +1777,21 @@ Produces a single self-contained static HTML file from a rendered web page or ap
 - **Tags**: frontend, handoff, documentation, implementation-quality
 - **Related**: `extract-design-md`
 
+### `fix-layout-shift`
+
+Hunts layout shift across a whole app and fixes the cause of each one. It writes a Playwright harness that loads every route cold on Slow 4G with 4x CPU throttle at 390 and 1440 px, records each Layout Instability entry with the elements that moved and their before and after rectangles, and then drives the main flows to catch shifts after input: error text pushing a button, a label that resizes, counters, scrollbars, banners. Each shift is traced to a cause in a bundled catalog (font metrics, missing image dimensions, async data, skeletons, tabular numbers, hydration, third-party embeds) and fixed by reserving the final size, never by hiding or fading content. Every fix gets a side-by-side before and after video and a severity table (Mis-tap, Jump, Jitter). Use for CLS, jumpy loading or a button that moved before a click. Triggers on layout shift, CLS, jumping content, button moved, janky loading, font swap, skeleton size, flicker on load.
+
+- **Path**: [skills/design-engineering/fix-layout-shift/SKILL.md](skills/design-engineering/fix-layout-shift/SKILL.md)
+- **Use when**: find and fix layout shift in my app; why does my page jump while loading; the button moved right before I clicked it; check CLS on every page; fix the flicker when fonts and images load
+- **Inputs**: A running web app and its routes, Optional saved login session
+- **Outputs**: Per-route shift report with CLS before and after, Fixes in code with file:line, Side-by-side before/after videos
+- **Dependencies**: node, browser, playwright, ffmpeg
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: third-party — [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/8191efe18fc813cc77854c0b7dc10960d18130fa/skills/fix-layout-shift) @ `8191efe` by Emil Kowalski, MIT
+- **Status**: draft, experimental
+- **Tags**: loading, layout, performance, frontend, implementation-quality, audit
+- **Related**: `frames`, `viewports`, `break`, `review-animations`, `better-layout`
+
 ### `frames`
 
 Measures whether one interaction stays smooth by recording a performance trace at 4x CPU throttle, tracing each slow frame to its cause, and proving the fix with a second trace under identical steps. Holds exact budgets: every frame within one 16.7ms refresh interval, no animation frame past 50ms while something moves, every interaction painted within 200ms; "feels smooth" with no numbers is itself a finding. Runs an observe.js probe through the browser evaluate call, then attributes each long frame to one of four named root causes, each with a broken/replacement pair: a layout property animated across a large subtree, layout read after a style write, a state update every frame, and a large repainted surface. Reports one finding per root cause with measured numbers and a Block/Approve verdict. Triggers on dropped frames, janky animation, interaction latency, performance trace, CPU throttle, forced layout, compositor properties, INP.
@@ -1631,6 +1834,36 @@ For visually-important website tasks, directs the agent to generate its own desi
 - **Status**: verified, experimental
 - **Tags**: frontend, handoff, implementation-quality, ui-design, visual-hierarchy
 - **Related**: `extract-static-html`, `frontend-design`
+
+### `package-my-work`
+
+Records one interaction in a running page as a short, sharp clip for a pull request, changelog, post or portfolio. A JSON shot plan names the page, a frame selector with padding, an optional isolate selector, then steps: wait, move, click, drag, type, press, scroll and zoom. Every frame is rendered against a controlled clock (timers, requestAnimationFrame, CSS and script animations), so the clip holds its frame rate, and each frame is rasterised at output size, 3840 wide at 60fps by default. Rules call for one sentence per clip, 4 to 10 seconds, about 500ms of stillness at the start and 400 to 700ms after each action, one push-in and one pull-out, a pointer that matches the platform (mouse or touch), a draft contact sheet read before the final render, and a loop-friendly ending. Triggers on screen recording, demo clip, record interaction, pull request video, changelog video, portfolio clip, GIF of this component.
+
+- **Path**: [skills/design-engineering/package-my-work/SKILL.md](skills/design-engineering/package-my-work/SKILL.md)
+- **Use when**: record a clip of this interaction; my screen recording looks small and blurry; make a demo video for the PR; capture this component's animation as MP4; film the hover and click states
+- **Inputs**: a running page or dev server URL with stable selectors, the sentence the clip should prove
+- **Outputs**: an MP4 clip, 3840 wide at 60fps by default, a shot-plan JSON kept beside the clip, a contact-sheet PNG for review
+- **Dependencies**: node, browser, playwright, ffmpeg
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: third-party — [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/package-my-work) @ `80c0b85` by Raphael Salaja, MIT
+- **Status**: draft, experimental
+- **Tags**: motion, micro-interactions, documentation, handoff, implementation-quality, generation
+- **Related**: `product-shot`, `frames`, `stageshow`, `design-handoff`
+
+### `vitals`
+
+Measures how a page loads and proves a fix. Records three cold loads in fresh browser contexts on a production build, 375 by 812 with touch, at 4x CPU throttle and a 562.5ms, 1.6 Mbps network profile, then reports medians against exact budgets: LCP at or under 2.5s, CLS at or under 0.1, INP at or under 200ms. A bundled vitals.js probe returns the LCP element and its four-part breakdown, the worst layout-shift window with sources, long animation frames with their scripts, render-blocking resources, oversized and unsized images and video, fonts, and back/forward cache status. Rules cover fetchpriority on the hero, srcset, reserved space, woff2 subsets, content-visibility and unload listeners. Reports one finding per cause with a Block or Approve verdict. Triggers on slow page load, LCP, CLS, layout shift, core web vitals, hero image priority, render blocking, bfcache.
+
+- **Path**: [skills/design-engineering/vitals/SKILL.md](skills/design-engineering/vitals/SKILL.md)
+- **Use when**: why is our page slow to load; measure LCP and CLS on mobile; the layout jumps while loading; check core web vitals before and after the fix; is the hero image loading late
+- **Inputs**: a production or preview URL and a route, viewport and throttle settings if different from the default
+- **Outputs**: median LCP, CLS, long-task and interaction numbers across three cold loads, findings with rule ids, causes and severities, before and after medians with a Block or Approve verdict
+- **Dependencies**: browser
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code
+- **Source**: third-party — [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills/tree/80c0b852733da6a1b992ee0da72f2784c5797eee/skills/vitals) @ `80c0b85` by Raphael Salaja, MIT
+- **Status**: draft, experimental
+- **Tags**: performance, loading, frontend, implementation-quality, metrics, audit
+- **Related**: `frames`, `viewports`, `break`, `better-ui`
 
 ### `web-artifacts-builder`
 
@@ -1780,10 +2013,12 @@ Orchestrates a research effort from the decision it must inform to a recommendat
 | [`animation-vocabulary`](skills/interaction-design/animation-vocabulary/SKILL.md) | interaction-design | third-party | verified |
 | [`apple-design`](skills/interaction-design/apple-design/SKILL.md) | interaction-design | third-party | verified |
 | [`apple-hig-expert`](skills/interaction-design/apple-hig-expert/SKILL.md) | interaction-design | third-party | verified |
+| [`behavioural-analytics`](skills/analytics/behavioural-analytics/SKILL.md) | analytics | third-party | draft |
 | [`better-accessibility`](skills/accessibility/better-accessibility/SKILL.md) | accessibility | third-party | verified |
 | [`better-colors`](skills/visual-design/better-colors/SKILL.md) | visual-design | third-party | verified |
 | [`better-interface`](skills/orchestration/better-interface/SKILL.md) | orchestration | third-party | verified |
 | [`better-layout`](skills/visual-design/better-layout/SKILL.md) | visual-design | third-party | verified |
+| [`better-motion`](skills/interaction-design/better-motion/SKILL.md) | interaction-design | third-party | draft |
 | [`better-typography`](skills/visual-design/better-typography/SKILL.md) | visual-design | third-party | verified |
 | [`better-ui`](skills/visual-design/better-ui/SKILL.md) | visual-design | third-party | verified |
 | [`better-writing`](skills/content-design/better-writing/SKILL.md) | content-design | third-party | verified |
@@ -1791,6 +2026,7 @@ Orchestrates a research effort from the decision it must inform to a recommendat
 | [`build-design`](skills/design-systems/build-design/SKILL.md) | design-systems | third-party | draft |
 | [`canvas-design`](skills/visual-design/canvas-design/SKILL.md) | visual-design | third-party | verified |
 | [`cognitive-accessibility`](skills/accessibility/cognitive-accessibility/SKILL.md) | accessibility | third-party | verified |
+| [`concept-selection`](skills/prototyping/concept-selection/SKILL.md) | prototyping | third-party | draft |
 | [`conversational-ux`](skills/agentic-ui/conversational-ux/SKILL.md) | agentic-ui | third-party | verified |
 | [`create-sound`](skills/interaction-design/create-sound/SKILL.md) | interaction-design | third-party | draft |
 | [`critique-information-density`](skills/testing/critique-information-density/SKILL.md) | testing | third-party | verified |
@@ -1814,6 +2050,8 @@ Orchestrates a research effort from the decision it must inform to a recommendat
 | [`extract-static-html`](skills/design-engineering/extract-static-html/SKILL.md) | design-engineering | third-party | verified |
 | [`figma-integration`](skills/design-systems/figma-integration/SKILL.md) | design-systems | third-party | verified |
 | [`find-animation-opportunities`](skills/testing/find-animation-opportunities/SKILL.md) | testing | third-party | verified |
+| [`fix-layout-shift`](skills/design-engineering/fix-layout-shift/SKILL.md) | design-engineering | third-party | draft |
+| [`forms`](skills/interaction-design/forms/SKILL.md) | interaction-design | third-party | draft |
 | [`frames`](skills/design-engineering/frames/SKILL.md) | design-engineering | third-party | draft |
 | [`frontend-design`](skills/visual-design/frontend-design/SKILL.md) | visual-design | third-party | verified |
 | [`frontend-design-review`](skills/design-qa/frontend-design-review/SKILL.md) | design-qa | third-party | verified |
@@ -1821,12 +2059,14 @@ Orchestrates a research effort from the decision it must inform to a recommendat
 | [`handoff-to-claude-code`](skills/design-engineering/handoff-to-claude-code/SKILL.md) | design-engineering | third-party | verified |
 | [`ia-evaluation`](skills/information-architecture/ia-evaluation/SKILL.md) | information-architecture | original | verified |
 | [`icons`](skills/visual-design/icons/SKILL.md) | visual-design | third-party | draft |
+| [`iconset`](skills/visual-design/iconset/SKILL.md) | visual-design | third-party | draft |
 | [`image-to-code`](skills/design-engineering/image-to-code/SKILL.md) | design-engineering | third-party | verified |
 | [`improve-animations`](skills/testing/improve-animations/SKILL.md) | testing | third-party | verified |
 | [`inclusive-personas`](skills/research/inclusive-personas/SKILL.md) | research | third-party | verified |
 | [`instrumentation-plan`](skills/analytics/instrumentation-plan/SKILL.md) | analytics | original | verified |
 | [`interactive-prototype`](skills/prototyping/interactive-prototype/SKILL.md) | prototyping | third-party | verified |
 | [`interface-review`](skills/design-qa/interface-review/SKILL.md) | design-qa | third-party | verified |
+| [`interrupt-ui`](skills/interaction-design/interrupt-ui/SKILL.md) | interaction-design | third-party | draft |
 | [`journey-mapper`](skills/research/journey-mapper/SKILL.md) | research | third-party | verified |
 | [`laws-of-ux`](skills/interaction-design/laws-of-ux/SKILL.md) | interaction-design | third-party | verified |
 | [`localization-design`](skills/content-design/localization-design/SKILL.md) | content-design | third-party | verified |
@@ -1834,6 +2074,9 @@ Orchestrates a research effort from the decision it must inform to a recommendat
 | [`market-command-matrix`](skills/strategy/market-command-matrix/SKILL.md) | strategy | third-party | verified |
 | [`motion-system`](skills/design-systems/motion-system/SKILL.md) | design-systems | third-party | verified |
 | [`onboarding`](skills/interaction-design/onboarding/SKILL.md) | interaction-design | third-party | verified |
+| [`overlays`](skills/interaction-design/overlays/SKILL.md) | interaction-design | third-party | draft |
+| [`package-my-work`](skills/design-engineering/package-my-work/SKILL.md) | design-engineering | third-party | draft |
+| [`parallel-concepts`](skills/prototyping/parallel-concepts/SKILL.md) | prototyping | third-party | draft |
 | [`persona`](skills/research/persona/SKILL.md) | research | third-party | verified |
 | [`perspective-audit`](skills/accessibility/perspective-audit/SKILL.md) | accessibility | third-party | verified |
 | [`pick-ui-library`](skills/design-systems/pick-ui-library/SKILL.md) | design-systems | third-party | verified |
@@ -1842,7 +2085,9 @@ Orchestrates a research effort from the decision it must inform to a recommendat
 | [`product-analytics`](skills/analytics/product-analytics/SKILL.md) | analytics | third-party | verified |
 | [`product-design-review`](skills/orchestration/product-design-review/SKILL.md) | orchestration | original | verified |
 | [`product-discovery`](skills/discovery/product-discovery/SKILL.md) | discovery | third-party | verified |
+| [`product-shot`](skills/visual-design/product-shot/SKILL.md) | visual-design | third-party | draft |
 | [`prototype`](skills/prototyping/prototype/SKILL.md) | prototyping | third-party | verified |
+| [`qual-quant-triangulation`](skills/research/qual-quant-triangulation/SKILL.md) | research | third-party | draft |
 | [`redesign-existing-projects`](skills/visual-design/redesign-existing-projects/SKILL.md) | visual-design | third-party | verified |
 | [`research-planning`](skills/research/research-planning/SKILL.md) | research | third-party | verified |
 | [`research-synthesis`](skills/research/research-synthesis/SKILL.md) | research | third-party | verified |
@@ -1858,6 +2103,8 @@ Orchestrates a research effort from the decision it must inform to a recommendat
 | [`silver-synthesize`](skills/research/silver-synthesize/SKILL.md) | research | third-party | verified |
 | [`stageshow`](skills/visual-design/stageshow/SKILL.md) | visual-design | third-party | draft |
 | [`state-machine`](skills/interaction-design/state-machine/SKILL.md) | interaction-design | third-party | draft |
+| [`states`](skills/interaction-design/states/SKILL.md) | interaction-design | third-party | draft |
+| [`stress`](skills/testing/stress/SKILL.md) | testing | third-party | draft |
 | [`survey-design`](skills/research/survey-design/SKILL.md) | research | third-party | verified |
 | [`synthetic-user-testing`](skills/testing/synthetic-user-testing/SKILL.md) | testing | third-party | verified |
 | [`theme-factory`](skills/visual-design/theme-factory/SKILL.md) | visual-design | third-party | verified |
@@ -1871,7 +2118,9 @@ Orchestrates a research effort from the decision it must inform to a recommendat
 | [`ux-researcher-designer`](skills/research/ux-researcher-designer/SKILL.md) | research | third-party | verified |
 | [`ux-writing`](skills/content-design/ux-writing/SKILL.md) | content-design | third-party | verified |
 | [`variant`](skills/prototyping/variant/SKILL.md) | prototyping | third-party | verified |
+| [`viewport-audit`](skills/design-qa/viewport-audit/SKILL.md) | design-qa | third-party | draft |
 | [`viewports`](skills/design-qa/viewports/SKILL.md) | design-qa | third-party | draft |
+| [`vitals`](skills/design-engineering/vitals/SKILL.md) | design-engineering | third-party | draft |
 | [`web-artifacts-builder`](skills/design-engineering/web-artifacts-builder/SKILL.md) | design-engineering | third-party | verified |
 | [`web-design-reviewer`](skills/design-qa/web-design-reviewer/SKILL.md) | design-qa | third-party | verified |
 | [`wireframe`](skills/prototyping/wireframe/SKILL.md) | prototyping | third-party | verified |
