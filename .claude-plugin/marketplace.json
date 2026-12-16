@@ -43,6 +43,7 @@
         "./skills/interaction-design/platform-conventions",
         "./skills/interaction-design/signup",
         "./skills/interaction-design/state-machine",
+        "./skills/interaction-design/state-transitions",
         "./skills/visual-design/algorithmic-art",
         "./skills/visual-design/better-colors",
         "./skills/visual-design/better-layout",
@@ -196,7 +197,8 @@
         "./skills/interaction-design/onboarding",
         "./skills/interaction-design/platform-conventions",
         "./skills/interaction-design/signup",
-        "./skills/interaction-design/state-machine"
+        "./skills/interaction-design/state-machine",
+        "./skills/interaction-design/state-transitions"
       ]
     },
     {

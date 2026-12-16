@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State transitions demo</title>
+<style>
+  /* ---- Demo page only ---- */
+  :root {
+    color-scheme: light dark;
+    --page: #f6f7f9; --surface: #ffffff; --line: #d5d9e0; --text: #14181f;
+    --text-secondary: #5b6472; --accent: #2557d6; --accent-muted: #dbe5ff; --danger: #b42318;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0f1418; --surface: #1a2129; --line: #34404d; --text: #eef1f5;
+      --text-secondary: #a3adbb; --accent: #7aa2ff; --accent-muted: #1f3266; --danger: #ff8a80;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 16px; background: var(--page); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
+  main { display: grid; gap: 20px; max-width: 520px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0; }
+  section.demo { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; }
+  section.demo h2 { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin: 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button { font: inherit; color: inherit; background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  p { margin: 0; }
+
+  /* ---- 1. Content swap ---- */
+  .swap { display: inline-grid; }
+  .swap__layer {
+    grid-area: 1 / 1; opacity: 0; scale: 0.96; filter: blur(2px); visibility: hidden;
+    transition: opacity 120ms var(--ease-out), scale 120ms var(--ease-out), filter 120ms var(--ease-out), visibility 0s linear 120ms;
+  }
+  .swap[data-state="idle"] .swap__layer[data-show="idle"],
+  .swap[data-state="done"] .swap__layer[data-show="done"] {
+    opacity: 1; scale: 1; filter: none; visibility: visible;
+    transition-duration: 180ms, 180ms, 180ms, 0s; transition-delay: 0s;
+  }
+  @media (prefers-reduced-motion: reduce) { .swap__layer { scale: 1; filter: none; } }
+
+  /* ---- 2. Value change ---- */
+  .value { display: inline-grid; overflow: clip; font-variant-numeric: tabular-nums; min-width: 3ch; text-align: end; font-size: 28px; font-weight: 600; }
+  .value > span { grid-area: 1 / 1; }
+
+  /* ---- 3. Size change ---- */
+  .reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 200ms var(--ease-out); }
+  .reveal[data-open] { grid-template-rows: 1fr; transition-duration: 240ms; }
+  .reveal__clip { min-height: 0; overflow: clip; }
+  .reveal__content { padding: 12px 0 0; opacity: 0; transition: opacity 100ms var(--ease-out); }
+  .reveal[data-open] .reveal__content { opacity: 1; transition: opacity 160ms var(--ease-out) 80ms; }
+  @media (prefers-reduced-motion: reduce) { .reveal, .reveal__content { transition-duration: 0s; transition-delay: 0s; } }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .card .error { color: var(--danger); margin-top: 8px; }
+
+  /* ---- 4. Async lifecycle ---- */
+  .act { display: inline-flex; align-items: center; gap: 0; padding-inline: 12px; }
+  .act__label { padding-inline: 8px 4px; }
+  .act__icon { display: grid; width: 16px; height: 16px; }
+  .act__glyph { grid-area: 1 / 1; width: 16px; height: 16px; opacity: 0; scale: 0.8; transition: opacity 120ms var(--ease-out), scale 120ms var(--ease-out); }
+  .act[data-state="idle"] .act__glyph--idle,
+  .act[data-state="done"] .act__glyph--done { opacity: 1; scale: 1; transition-duration: 160ms; }
+  .act[data-state="busy"] .act__glyph--busy { opacity: 1; scale: 1; transition-duration: 160ms; transition-delay: 150ms; }
+  .act[data-state="busy"] .act__glyph--idle { opacity: 0; transition-delay: 150ms; }
+  .act__glyph--busy { animation: act-spin 800ms linear infinite paused; }
+  .act[data-state="busy"] .act__glyph--busy { animation-play-state: running; }
+  @keyframes act-spin { to { rotate: 1turn; } }
+  .act__glyph--done path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .act[data-state="done"] .act__glyph--done path { stroke-dashoffset: 0; transition: stroke-dashoffset 240ms var(--ease-out) 60ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .act__glyph { scale: 1; }
+    .act[data-state="done"] .act__glyph--done path { transition: none; }
+  }
+  #save-status { color: var(--text-secondary); min-height: 1.45em; }
+
+  /* ---- 5. Loaded ---- */
+  .load { display: grid; }
+  .load > * { grid-area: 1 / 1; transition: opacity 200ms var(--ease-out), visibility 0s linear 200ms; }
+  .load[data-state="loading"] .load__content, .load[data-state="ready"] .load__skeleton { opacity: 0; visibility: hidden; }
+  .load[data-state="loading"] .load__skeleton, .load[data-state="ready"] .load__content { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .load__skeleton { display: grid; gap: 6px; align-content: start; }
+  .bar { height: 1em; margin-block: 0.225em; border-radius: 4px; background: linear-gradient(90deg, var(--line) 30%, var(--page) 50%, var(--line) 70%) 0 0 / 300% 100%; animation: shimmer 1.6s linear infinite; }
+  .bar:nth-child(2) { width: 85%; } .bar:nth-child(3) { width: 60%; }
+  .load__content { display: grid; gap: 6px; align-content: start; }
+  .load[data-state="ready"] .bar { animation: none; }
+  @keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .bar { animation: none; } }
+
+  /* ---- 6. Collection change ---- */
+  .list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .row { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 220ms var(--ease-out), opacity 220ms var(--ease-out); }
+  @starting-style { .list[data-ready] .row { grid-template-rows: 0fr; opacity: 0; } }
+  .row > .row__clip { min-height: 0; overflow: clip; }
+  .row__inner { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .row[data-leaving] { grid-template-rows: 0fr; opacity: 0; transition: opacity 100ms var(--ease-out), grid-template-rows 160ms var(--ease-out) 40ms; }
+  @media (prefers-reduced-motion: reduce) { .row, .row[data-leaving] { transition: opacity 120ms var(--ease-out); } }
+  ::view-transition-group(*) { animation-duration: 260ms; animation-timing-function: var(--ease-in-out); }
+
+  /* ---- 7. Exit safety ---- */
+  dialog {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); padding: 20px; max-width: 320px;
+    opacity: 0; scale: 0.96;
+    transition: opacity 150ms var(--ease-out), scale 150ms var(--ease-out), display 150ms allow-discrete, overlay 150ms allow-discrete;
+  }
+  dialog[open] { opacity: 1; scale: 1; transition-duration: 200ms; }
+  @starting-style { dialog[open] { opacity: 0; scale: 0.96; } }
+  dialog::backdrop { background: rgb(0 0 0 / 0.4); opacity: 0; transition: opacity 150ms var(--ease-out), display 150ms allow-discrete, overlay 150ms allow-discrete; }
+  dialog[open]::backdrop { opacity: 1; transition-duration: 200ms; }
+  @starting-style { dialog[open]::backdrop { opacity: 0; } }
+  dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { dialog, dialog[open] { scale: 1; } }
+
+  /* ---- 8. Streamed content ---- */
+  .stream { min-height: 4.5em; }
+  .stream .chunk { transition: opacity 120ms var(--ease-out); }
+  @starting-style { .stream .chunk { opacity: 0; } }
+  .stream[aria-busy="true"]::after { content: ""; display: inline-block; width: 0.5em; height: 1em; vertical-align: text-bottom; background: currentColor; animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .thinking {
+    --ink: var(--text-secondary, GrayText);
+    background: linear-gradient(90deg, var(--ink) 40%, color-mix(in srgb, var(--ink) 30%, transparent) 50%, var(--ink) 60%) 0 0 / 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: thinking 2s linear infinite;
+  }
+  @keyframes thinking { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .stream .chunk { transition: none; }
+    .stream[aria-busy="true"]::after { animation: none; }
+    .thinking { animation: none; background: none; color: var(--ink); }
+  }
+
+  /* ---- 10. Attention ---- */
+  .badge { display: inline-block; min-width: 1.5em; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: 12px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; transition: opacity 180ms var(--ease-out), scale 180ms var(--ease-out); }
+  @starting-style { .badge { opacity: 0; scale: 0.8; } }
+  @media (prefers-reduced-motion: reduce) { .badge { scale: 1; } }
+  input { font: inherit; color: inherit; background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  input[aria-invalid="true"] { border-color: var(--danger); }
+  #email-error { color: var(--danger); }
+</style>
+</head>
+<body>
+<main>
+  <h1>State transitions</h1>
+  <p style="color: var(--text-secondary)">Recipes from <code>references/recipes.md</code>. Turn on reduced motion in your system settings to see each reduced version.</p>
+
+  <section class="demo" aria-labelledby="h1-swap">
+    <h2 id="h1-swap">1. Content swap</h2>
+    <div class="controls">
+      <button class="swap" id="copy" data-state="idle" type="button">
+        <span class="swap__layer" data-show="idle">Copy link</span>
+        <span class="swap__layer" data-show="done">Copied</span>
+      </button>
+      <span class="visually-hidden" role="status" id="copy-status"></span>
+    </div>
+  </section>
+
+  <section class="demo" aria-labelledby="h2-value">
+    <h2 id="h2-value">2. Value change</h2>
+    <div class="controls">
+      <button type="button" id="dec" aria-label="Decrease">−</button>
+      <span class="value" id="value" data-value="12"><span data-current>12</span></span>
+      <button type="button" id="inc" aria-label="Increase">+</button>
+    </div>
+  </section>
+
+  <section class="demo" aria-labelledby="h3-size">
+    <h2 id="h3-size">3. Size change</h2>
+    <div class="controls">
+      <button type="button" id="toggle-reveal" aria-expanded="false" aria-controls="reveal">Show details</button>
+      <button type="button" id="toggle-error">Toggle error</button>
+    </div>
+    <div class="reveal" id="reveal"><div class="reveal__clip"><div class="reveal__content">
+      <p>The grid row goes from 0fr to 1fr, and the text fades in once the box has most of its height.</p>
+    </div></div></div>
+    <div class="card" id="card">
+      <p>A card whose content changes while it stays open.</p>
+      <p class="error" hidden>The card measured its old and new height and animated between them.</p>
+    </div>
+  </section>
+
+  <section class="demo" aria-labelledby="h4-async">
+    <h2 id="h4-async">4. Async lifecycle (succeeds, then fails, in turn)</h2>
+    <div class="controls">
+      <button class="act" id="save" data-state="idle" type="button">
+        <span class="act__icon" aria-hidden="true">
+          <svg class="act__glyph act__glyph--idle" viewBox="0 0 16 16"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="act__glyph act__glyph--busy" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="28 10" stroke-linecap="round"/></svg>
+          <svg class="act__glyph act__glyph--done" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" pathLength="1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="act__label swap" data-state="idle">
+          <span class="swap__layer" data-show="idle">Save</span>
+          <span class="swap__layer" data-show="done">Saved</span>
+        </span>
+      </button>
+      <button type="button" id="neighbour">Neighbour</button>
+    </div>
+    <p role="status" id="save-status"></p>
+  </section>
+
+  <section class="demo" aria-labelledby="h5-load">
+    <h2 id="h5-load">5. Loaded</h2>
+    <div class="controls"><button type="button" id="reload">Load again</button></div>
+    <div class="load" id="load" data-state="loading" aria-busy="true">
+      <div class="load__skeleton" aria-hidden="true"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+      <div class="load__content"><p>Three lines of real content, drawn</p><p>at the same height as the skeleton,</p><p>so nothing below moves.</p></div>
+    </div>
+  </section>
+
+  <section class="demo" aria-labelledby="h6-list">
+    <h2 id="h6-list">6. Collection change</h2>
+    <div class="controls">
+      <button type="button" id="add">Add item</button>
+      <button type="button" id="shuffle">Reorder</button>
+    </div>
+    <ul class="list" id="list" tabindex="-1" aria-label="Tasks"></ul>
+    <p class="visually-hidden" role="status" id="list-status"></p>
+  </section>
+
+  <section class="demo" aria-labelledby="h7-dialog">
+    <h2 id="h7-dialog">7. Exit safety</h2>
+    <div class="controls">
+      <button type="button" id="open-dialog">Open dialog</button>
+      <button type="button" id="behind">Button behind the backdrop</button>
+      <span id="behind-count" style="color: var(--text-secondary)">Clicks: 0</span>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <p id="dialog-title" style="font-weight: 600; margin-bottom: 8px">Discard this draft?</p>
+      <p style="color: var(--text-secondary); margin-bottom: 16px">Close it and click the button behind at once: the click goes through.</p>
+      <form method="dialog" class="controls"><button value="cancel">Cancel</button><button value="discard">Discard</button></form>
+    </dialog>
+  </section>
+
+  <section class="demo" aria-labelledby="h8-stream">
+    <h2 id="h8-stream">8. Streamed content</h2>
+    <div class="controls"><button type="button" id="ask">Ask</button></div>
+    <p id="thinking-label" hidden><span class="thinking">Thinking</span></p>
+    <p class="stream" id="stream" aria-busy="false"></p>
+    <p class="visually-hidden" role="status" id="stream-status"></p>
+  </section>
+
+  <section class="demo" aria-labelledby="h10-attention">
+    <h2 id="h10-attention">10. Attention</h2>
+    <div class="controls">
+      <button type="button" id="notify">Inbox <span id="badge-slot"></span></button>
+    </div>
+    <form id="email-form" class="controls" novalidate>
+      <label for="email">Email</label>
+      <input id="email" type="email" aria-describedby="email-error">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p id="email-error"></p>
+  </section>
+</main>
+
+<script>
+  const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+
+  // 1. Content swap
+  const copy = $('copy');
+  copy.addEventListener('click', () => {
+    copy.dataset.state = 'done';
+    $('copy-status').textContent = 'Link copied';
+    clearTimeout(copy._reset);
+    copy._reset = setTimeout(() => (copy.dataset.state = 'idle'), 2000);
+  });
+
+  // 2. Value change
+  function setValue(el, next, format = String) {
+    const prev = Number(el.dataset.value);
+    if (next === prev) return;
+    el.dataset.value = next;
+    const old = el.querySelector('[data-current]');
+    const fresh = document.createElement('span');
+    fresh.dataset.current = '';
+    fresh.textContent = format(next);
+    old.removeAttribute('data-current');
+    old.setAttribute('aria-hidden', 'true');
+    el.append(fresh);
+    if (reduceMotion()) { old.remove(); return; }
+    const dir = next > prev ? 1 : -1;
+    const timing = { duration: 240, easing: EASE_OUT };
+    fresh.animate([{ transform: `translateY(${dir * 70}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], timing);
+    const leaving = old.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(${-dir * 70}%)`, opacity: 0 }], timing);
+    leaving.onfinish = () => old.remove();
+  }
+  const value = $('value');
+  $('inc').addEventListener('click', () => setValue(value, Number(value.dataset.value) + 1));
+  $('dec').addEventListener('click', () => setValue(value, Number(value.dataset.value) - 1));
+
+  // 3. Size change
+  $('toggle-reveal').addEventListener('click', (e) => {
+    const open = $('reveal').toggleAttribute('data-open');
+    e.currentTarget.setAttribute('aria-expanded', open);
+    e.currentTarget.textContent = open ? 'Hide details' : 'Show details';
+  });
+  function changeSize(el, update) {
+    const from = el.getBoundingClientRect().height;
+    el.getAnimations().forEach((a) => a.cancel());
+    update();
+    const to = el.getBoundingClientRect().height;
+    if (from === to || reduceMotion()) return;
+    el.animate([{ height: `${from}px`, overflow: 'clip' }, { height: `${to}px`, overflow: 'clip' }], { duration: to > from ? 240 : 200, easing: EASE_OUT });
+  }
+  $('toggle-error').addEventListener('click', () => {
+    const card = $('card');
+    changeSize(card, () => { const err = card.querySelector('.error'); err.hidden = !err.hidden; });
+  });
+
+  // 4. Async lifecycle
+  function shake(el) {
+    if (reduceMotion()) return;
+    el.animate([{ translate: '0' }, { translate: '-4px' }, { translate: '4px' }, { translate: '-3px' }, { translate: '3px' }, { translate: '0' }], { duration: 320, easing: 'ease-in-out' });
+  }
+  async function run(button, task, messages) {
+    if (button.dataset.state === 'busy') return;
+    const label = button.querySelector('.act__label');
+    const status = $('save-status');
+    button.dataset.state = 'busy';
+    status.textContent = '';
+    try {
+      await task();
+      button.dataset.state = label.dataset.state = 'done';
+      status.textContent = messages.done;
+      setTimeout(() => { if (button.dataset.state === 'done') button.dataset.state = label.dataset.state = 'idle'; }, 2000);
+    } catch {
+      button.dataset.state = label.dataset.state = 'idle';
+      status.textContent = messages.error;
+      shake(button);
+    }
+  }
+  let attempt = 0;
+  $('save').addEventListener('click', (e) => run(e.currentTarget, () => new Promise((ok, fail) => setTimeout(attempt++ % 2 ? fail : ok, 900)), { done: 'Saved', error: 'Could not save. Try again.' }));
+
+  // 5. Loaded
+  function load() {
+    const el = $('load');
+    el.dataset.state = 'loading'; el.setAttribute('aria-busy', 'true');
+    setTimeout(() => { el.dataset.state = 'ready'; el.setAttribute('aria-busy', 'false'); }, 1200);
+  }
+  $('reload').addEventListener('click', load);
+  load();
+
+  // 6. Collection change
+  const list = $('list');
+  let nextId = 1;
+  function makeRow(name) {
+    const id = nextId++;
+    const li = document.createElement('li');
+    li.className = 'row';
+    li.style.viewTransitionName = `task-${id}`;
+    li.innerHTML = `<div class="row__clip"><div class="row__inner"><span></span><button type="button">Remove</button></div></div>`;
+    li.querySelector('span').textContent = name;
+    li.querySelector('button').addEventListener('click', () => removeRow(li));
+    return li;
+  }
+  function removeRow(row) {
+    if (row.contains(document.activeElement)) {
+      const next = row.nextElementSibling ?? row.previousElementSibling;
+      (next?.querySelector('button') ?? list).focus();
+    }
+    row.inert = true;
+    row.dataset.leaving = '';
+    $('list-status').textContent = `${row.querySelector('span').textContent} removed`;
+    if (reduceMotion()) { setTimeout(() => row.remove(), 120); return; }
+    row.addEventListener('transitionend', (e) => { if (e.propertyName === 'grid-template-rows') row.remove(); });
+  }
+  ['Write the brief', 'Review the copy', 'Ship the page'].forEach((n) => list.append(makeRow(n)));
+  requestAnimationFrame(() => list.dataset.ready = '');
+  $('add').addEventListener('click', () => list.append(makeRow(`Task ${nextId}`)));
+  function reorder(update) {
+    if (!document.startViewTransition || reduceMotion()) { update(); return; }
+    document.startViewTransition(update);
+  }
+  $('shuffle').addEventListener('click', () => reorder(() => {
+    const rows = [...list.children].filter((r) => !r.hasAttribute('data-leaving'));
+    rows.reverse().forEach((r) => list.append(r));
+  }));
+
+  // 7. Exit safety
+  let clicks = 0;
+  $('open-dialog').addEventListener('click', () => $('dialog').showModal());
+  $('behind').addEventListener('click', () => { $('behind-count').textContent = `Clicks: ${++clicks}`; });
+
+  // 8. Streamed content
+  const words = 'A state transition moves between two states of the same box. The old state leaves faster than the new one arrives, and the text never moves while you read it.'.split(/(?<= )/);
+  $('ask').addEventListener('click', async (e) => {
+    const btn = e.currentTarget; btn.disabled = true;
+    const stream = $('stream'); stream.textContent = ''; $('stream-status').textContent = '';
+    $('thinking-label').hidden = false;
+    await new Promise((r) => setTimeout(r, 1200));
+    $('thinking-label').hidden = true;
+    stream.setAttribute('aria-busy', 'true');
+    let buffer = '', scheduled = false;
+    const onToken = (t) => {
+      buffer += t;
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        const chunk = document.createElement('span');
+        chunk.className = 'chunk'; chunk.textContent = buffer;
+        stream.append(chunk); buffer = ''; scheduled = false;
+      });
+    };
+    for (const w of words) { onToken(w); await new Promise((r) => setTimeout(r, 40 + Math.random() * 60)); }
+    await new Promise((r) => requestAnimationFrame(r));
+    stream.setAttribute('aria-busy', 'false');
+    $('stream-status').textContent = 'Response complete';
+    btn.disabled = false;
+  });
+
+  // 10. Attention
+  let unread = 0;
+  $('notify').addEventListener('click', () => {
+    unread++;
+    const slot = $('badge-slot');
+    if (!slot.firstChild) { const b = document.createElement('span'); b.className = 'badge'; slot.append(b); }
+    slot.firstChild.textContent = unread;
+  });
+  $('email-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = $('email');
+    const ok = /.+@.+\..+/.test(input.value);
+    input.setAttribute('aria-invalid', String(!ok));
+    $('email-error').textContent = ok ? '' : 'Enter an email address like name@example.com.';
+    if (!ok) shake(input);
+  });
+</script>
+</body>
+</html>

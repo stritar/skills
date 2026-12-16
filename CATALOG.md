@@ -2,7 +2,7 @@
 
 <!-- GENERATED FILE — do not edit. Source of truth: catalog/index.json. Regenerate with `npm run catalog:build`. -->
 
-114 skills (105 vendored third-party, 9 original).
+115 skills (105 vendored third-party, 10 original).
 
 Search locally instead of reading this whole file: `npm run search -- "your query"`. The machine-readable index is [catalog/index.json](catalog/index.json).
 
@@ -14,7 +14,7 @@ Search locally instead of reading this whole file: `npm run search -- "your quer
 - [User research](#user-research) (12)
 - [Product strategy](#product-strategy) (2)
 - [Information architecture](#information-architecture) (2)
-- [Interaction design](#interaction-design) (12)
+- [Interaction design](#interaction-design) (13)
 - [Visual design](#visual-design) (16)
 - [Design systems](#design-systems) (14)
 - [Accessibility](#accessibility) (11)
@@ -332,7 +332,7 @@ Builds a web animation from scratch in the order that determines whether it feel
 - **Source**: third-party — [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/5206a950b715e0cabe7043ea0b2304332b91494e/skills/animate) @ `5206a95` by Emil Kowalski, MIT
 - **Status**: verified, stable, recommended default
 - **Tags**: motion, animation, micro-interactions, interaction-design, performance
-- **Related**: `better-ui`, `review-animations`, `animation-vocabulary`, `animate-expo`, `find-animation-opportunities`, `improve-animations`
+- **Related**: `better-ui`, `review-animations`, `animation-vocabulary`, `animate-expo`, `find-animation-opportunities`, `improve-animations`, `state-transitions`
 
 ### `animate-expo`
 
@@ -489,6 +489,20 @@ Renders every state one component can actually reach on a throwaway page, with m
 - **Status**: draft, experimental
 - **Tags**: state-design, empty-states, loading, error-states, prototyping
 - **Related**: `break`, `variant`
+
+### `state-transitions` ⭐
+
+Builds the transition between two states of the same piece of UI: a label or icon swapped in place, a number that changes, a box that resizes to new content, a button going idle to busy to done or failed, a skeleton replaced by content, list items added, removed or reordered, streamed agent text, and an overlay that must stop catching clicks while it animates out. Names the change as one of ten families, applies ten rules every pair of states shares (the container stays mounted, the old state leaves faster than the new one arrives, nothing resizes in one frame, a new change retargets instead of queueing, the outcome is announced as text), picks the cheapest browser mechanism (attribute-driven transitions, @starting-style, allow-discrete, interpolate-size, view transitions, Motion) and ships the reduced-motion version. Includes a recipe file and a demo page. Opening and closing surfaces stay with `animate`.
+
+- **Path**: [skills/interaction-design/state-transitions/SKILL.md](skills/interaction-design/state-transitions/SKILL.md)
+- **Use when**: animate the label when it changes from Copy to Copied; make the number roll when the price changes; the card jumps when the error message appears; show busy and done states on the save button; fade the skeleton into the real content; animate items being added and removed from a list; stream the agent's answer in without the text jumping; the closing modal still blocks clicks on the page
+- **Inputs**: the element whose state changes and its states, the project's motion tokens, if any, the framework: plain HTML and CSS, or React with Motion
+- **Outputs**: the transition, with its reduced-motion version, the state attribute and the small script that drives it, where CSS cannot, the accessibility changes that announce the outcome
+- **Verified compatible with**: claude-code, codex, cursor, opencode, amp, gemini-cli, copilot, vs-code, claude-ai
+- **Source**: original to this repository (MIT)
+- **Status**: draft, experimental, recommended default
+- **Tags**: motion, animation, micro-interactions, state-design, loading, frontend, a11y
+- **Related**: `animate`, `review-animations`, `motion-system`, `animation-vocabulary`, `better-ui`, `agentic-ui-review`
 
 ## Visual design
 
@@ -1736,6 +1750,7 @@ Orchestrates a research effort from the decision it must inform to a recommendat
 - [`laws-of-ux`](skills/interaction-design/laws-of-ux/SKILL.md) (interaction-design) — Improves or critiques any user interface using 30 evidence-based UX principles drawn from cognitive psychology and perception research (Gestalt grouping, Hick's Law, Fitts's Law, Jakob's Law, Miller's Law, aesthetic-usability effect, cognitive load, and more). Provides a 5-step procedure for running a UX pass on a screen: name the symptom, pull the relevant principles, propose a concrete change citing the principle by name, check for conflicts between principles, and flag when testing with real users is still required. reference/laws.md gives each principle's mechanism, concrete application, pitfalls, and a real-world example.
 - [`onboarding`](skills/interaction-design/onboarding/SKILL.md) (interaction-design) — Designs and audits post-signup onboarding and activation: picks an activation model (freemium, free trial, paid trial, money-back, consultation) using Model-Market Fit before shaping the flow, defines the product's activation event (the action most correlated with retention), and strips the path to it down to a Minimum Path to Value using an inventory-remove-reconstruct process grounded in Hick's Law and real abandonment benchmarks (40-60% single-session drop-off, 75-80% within day one). Applies five behavior-design mechanisms (Endowed Progress Effect, Peak-End Rule, Goldilocks Rule, BJ Fogg Behavior Model, boosters/blockers) to a 10-component onboarding toolkit (checklists, empty states, tooltips, welcome forms, drip emails), and outputs either a Finding/Impact/Recommendation/Priority audit or a full flow design with checklist items, empty-state copy, and a measurement plan.
 - [`platform-conventions`](skills/interaction-design/platform-conventions/SKILL.md) (interaction-design) — Makes the agent design native mobile UI against the actual conventions of iOS (Human Interface Guidelines) and Android (Material Design 3): side-by-side comparison tables for navigation models, controls, typography, gestures, and iconography; a decision framework for when to follow each platform strictly, when to unify cross-platform, and the hybrid middle path; and explicit anti-patterns (suppressing iOS swipe-back, transplanting the FAB to iOS, ignoring Dynamic Type/sp scaling).
+- [`state-transitions`](skills/interaction-design/state-transitions/SKILL.md) (interaction-design) — Builds the transition between two states of the same piece of UI: a label or icon swapped in place, a number that changes, a box that resizes to new content, a button going idle to busy to done or failed, a skeleton replaced by content, list items added, removed or reordered, streamed agent text, and an overlay that must stop catching clicks while it animates out. Names the change as one of ten families, applies ten rules every pair of states shares (the container stays mounted, the old state leaves faster than the new one arrives, nothing resizes in one frame, a new change retargets instead of queueing, the outcome is announced as text), picks the cheapest browser mechanism (attribute-driven transitions, @starting-style, allow-discrete, interpolate-size, view transitions, Motion) and ships the reduced-motion version. Includes a recipe file and a demo page. Opening and closing surfaces stay with `animate`.
 - [`better-colors`](skills/visual-design/better-colors/SKILL.md) (visual-design) — Color-system design and audit guidance: ramps named by role rather than picked by eye (neutral/accent/status), a two-tier primitive-then-semantic token naming grammar, perceptual ramp-generation rules (constant hue, even perceived lightness, vividness peaking mid-ramp), APCA and WCAG 2 contrast thresholds with a report-don't-repaint measurement discipline, gradient interpolation-space choices, P3/sRGB gamut fallbacks, dark-mode derivation rules, and a calibrated severity report format ending in Block/Approve.
 - [`better-layout`](skills/visual-design/better-layout/SKILL.md) (visual-design) — Layout-structure guidance for web interfaces: grouping by negative space with a 2x inter/intra-group gap ratio, keeping controls visually distinct from static content, shared-edge alignment, logical (RTL-safe) properties over physical left/right, importance-ordered content, progressive-disclosure affordances (peeking scroll items, disclosure controls), breakpoints driven by content rather than device presets, container queries, safe-area-aware full-bleed vs. floating-control layering, and string-growth/clipping resilience, closing with a calibrated severity report ending in Block/Approve.
 - [`better-typography`](skills/visual-design/better-typography/SKILL.md) (visual-design) — Web typography guidance: font-format and weight-loading rules, CSS properties over raw variable-font/OpenType tags, type-scale construction with descending heading steps, line-height and letter-spacing by role, measure capping (60-75 characters), text-wrap balance/pretty usage, tabular numbers, truncation without losing content, smart punctuation, from-font underline metrics, the 16px iOS input-zoom fix (two documented approaches), font-smoothing and bidi/lang/dir handling, closing with a calibrated severity report ending in Block/Approve, plus a CSS-to-Tailwind cheat sheet for every declaration covered.
@@ -1874,6 +1889,7 @@ Orchestrates a research effort from the decision it must inform to a recommendat
 | [`silver-synthesize`](skills/research/silver-synthesize/SKILL.md) | research | third-party | verified |
 | [`stageshow`](skills/visual-design/stageshow/SKILL.md) | visual-design | third-party | draft |
 | [`state-machine`](skills/interaction-design/state-machine/SKILL.md) | interaction-design | third-party | draft |
+| [`state-transitions`](skills/interaction-design/state-transitions/SKILL.md) | interaction-design | original | draft |
 | [`survey-design`](skills/research/survey-design/SKILL.md) | research | third-party | verified |
 | [`synthetic-user-testing`](skills/testing/synthetic-user-testing/SKILL.md) | testing | third-party | verified |
 | [`theme-factory`](skills/visual-design/theme-factory/SKILL.md) | visual-design | third-party | verified |
