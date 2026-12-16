@@ -1305,7 +1305,8 @@
         "animation-vocabulary",
         "animate-expo",
         "find-animation-opportunities",
-        "improve-animations"
+        "improve-animations",
+        "state-transitions"
       ],
       "recommended": true,
       "maturity": "stable",
@@ -3187,6 +3188,79 @@
       "maturity": "experimental",
       "status": "verified",
       "added": "2026-12-10"
+    },
+    {
+      "id": "state-transitions",
+      "name": "state-transitions",
+      "description": "Builds the transition between two states of the same piece of UI: a label or icon swapped in place, a number that changes, a box that resizes to new content, a button going idle to busy to done or failed, a skeleton replaced by content, list items added, removed or reordered, streamed agent text, and an overlay that must stop catching clicks while it animates out. Names the change as one of ten families, applies ten rules every pair of states shares (the container stays mounted, the old state leaves faster than the new one arrives, nothing resizes in one frame, a new change retargets instead of queueing, the outcome is announced as text), picks the cheapest browser mechanism (attribute-driven transitions, @starting-style, allow-discrete, interpolate-size, view transitions, Motion) and ships the reduced-motion version. Includes a recipe file and a demo page. Opening and closing surfaces stay with `animate`.",
+      "category": "interaction-design",
+      "tags": [
+        "motion",
+        "animation",
+        "micro-interactions",
+        "state-design",
+        "loading",
+        "frontend",
+        "a11y"
+      ],
+      "triggers": [
+        "animate the label when it changes from Copy to Copied",
+        "make the number roll when the price changes",
+        "the card jumps when the error message appears",
+        "show busy and done states on the save button",
+        "fade the skeleton into the real content",
+        "animate items being added and removed from a list",
+        "stream the agent's answer in without the text jumping",
+        "the closing modal still blocks clicks on the page"
+      ],
+      "inputs": [
+        "the element whose state changes and its states",
+        "the project's motion tokens, if any",
+        "the framework: plain HTML and CSS, or React with Motion"
+      ],
+      "outputs": [
+        "the transition, with its reduced-motion version",
+        "the state attribute and the small script that drives it, where CSS cannot",
+        "the accessibility changes that announce the outcome"
+      ],
+      "path": "skills/interaction-design/state-transitions",
+      "relatedSkills": [
+        "animate",
+        "review-animations",
+        "motion-system",
+        "animation-vocabulary",
+        "better-ui",
+        "agentic-ui-review"
+      ],
+      "source": {
+        "type": "original",
+        "repository": null,
+        "url": null,
+        "author": "Denis Stritar with Claude Opus 5.5",
+        "license": "MIT",
+        "licenseFile": null,
+        "upstreamPath": null,
+        "upstreamCommit": null,
+        "retrievedAt": null,
+        "modified": false,
+        "modifications": []
+      },
+      "compatibility": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "opencode",
+        "amp",
+        "gemini-cli",
+        "copilot",
+        "vs-code",
+        "claude-ai"
+      ],
+      "dependencies": [],
+      "recommended": true,
+      "maturity": "experimental",
+      "status": "draft",
+      "added": "2026-12-16"
     },
     {
       "id": "build-design",

@@ -75,6 +75,16 @@ kept as distinct steps; `apple-design` is the default for iOS-feel work.
 The rejected `emil-design-eng` was a near-duplicate of `animate` +
 `apple-design` with embedded self-promotion.
 
+`state-transitions` (original, 2026-12-16) is kept beside `animate` because
+it covers a different job: what happens inside a container that stays on
+screen (content swap, value change, size change, async lifecycle, skeleton to
+content, list changes, streamed text) and the exit-safety gate for overlays.
+Opening and closing surfaces stay with `animate`'s RECIPES.md, and
+`state-transitions` takes its curves and should-it-animate gate from `animate`
+rather than defining its own. It was written instead of vendoring
+`Jakubantalik/transitions.dev`, whose licence forbids redistributing the
+library and its skills; none of that skill's code or values were copied.
+
 ## Variant pickers: `variant` vs. `prototype`
 
 Near-identical concept (several real variants behind a picker, promote the
